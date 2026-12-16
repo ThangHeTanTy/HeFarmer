@@ -5,6 +5,7 @@ import 'dart:async';
 import 'screens/account_screen.dart';
 import 'screens/my_commodities_screen.dart';
 import 'screens/price_screen.dart';
+import 'screens/so_cong_screen.dart';
 import 'screens/weather_screen.dart';
 import 'services/account_service.dart';
 import 'services/alert_service.dart';
@@ -90,6 +91,9 @@ const _fullTabs = [
   _TabSpec('account', '👤', 'Tôi', 'Hồ sơ của tôi'),
 ];
 
+/// Tab Sổ công: chỉ hiện khi bác bật trong mục Tôi
+const _soCongTab = _TabSpec('socong', '📒', 'Sổ công', 'Sổ công');
+
 /// CHẾ ĐỘ ĐƠN GIẢN: chỉ 3 tab, chữ trên thanh tab to hơn
 const _simpleTabs = [
   _TabSpec('mine', '🌾', 'Giá của tôi', 'Giá của tôi'),
@@ -112,8 +116,14 @@ class _HomePageState extends State<HomePage> {
   // Các tab đã từng mở -> giữ nguyên trong bộ nhớ để quay lại là thấy ngay
   late final Set<String> _daMo = {_tabs.first.id};
   late bool _simple = appSettings.value.simpleMode;
+  late bool _soCong = appSettings.value.soCong;
 
-  List<_TabSpec> get _tabs => _simple ? _simpleTabs : _fullTabs;
+  /// Bộ tab theo cài đặt; bật Sổ công thì thêm tab "Sổ công" trước tab Tôi
+  List<_TabSpec> get _tabs {
+    final base = _simple ? _simpleTabs : _fullTabs;
+    if (!_soCong) return base;
+    return [...base.take(base.length - 1), _soCongTab, base.last];
+  }
 
   // ---- Màn hình chào (intro) ----
   bool _introDone = false; // dữ liệu giá đã tải xong -> bắt đầu mờ dần
@@ -147,18 +157,22 @@ class _HomePageState extends State<HomePage> {
     super.dispose();
   }
 
-  /// Bật/tắt chế độ đơn giản (bác đang ở tab Tôi) -> đổi bộ tab, vẫn ở
-  /// tab Tôi. Đổi mặt hàng của tôi -> tab "Giá của tôi" tự dựng lại.
+  /// Bật/tắt chế độ đơn giản hay Sổ công (bác đang ở tab Tôi) -> đổi bộ
+  /// tab, vẫn đứng ở tab đang mở. Đổi mặt hàng của tôi -> tab "Giá của tôi"
+  /// tự dựng lại.
   void _onSettingsChanged() {
-    final simple = appSettings.value.simpleMode;
-    if (simple == _simple) {
+    final st = appSettings.value;
+    if (st.simpleMode == _simple && st.soCong == _soCong) {
       setState(() {});
       return;
     }
+    final dangMo = _tabs[_index].id;
     setState(() {
-      _simple = simple;
-      _index = _tabs.indexWhere((t) => t.id == 'account');
-      _daMo.add('account');
+      _simple = st.simpleMode;
+      _soCong = st.soCong;
+      final i = _tabs.indexWhere((t) => t.id == dangMo);
+      _index = i >= 0 ? i : _tabs.indexWhere((t) => t.id == 'account');
+      _daMo.add(_tabs[_index].id);
     });
   }
 
@@ -241,6 +255,7 @@ class _HomePageState extends State<HomePage> {
       'mine' => _myPrices(tick),
       'weather' =>
         WeatherScreen(key: const ValueKey('weather'), refreshTick: tick),
+      'socong' => SoCongScreen(key: const ValueKey('socong'), refreshTick: tick),
       _ => const AccountScreen(key: ValueKey('account')),
     };
   }
@@ -354,9 +369,11 @@ class _BumpTabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Ít tab (chế độ đơn giản) thì chữ dưới biểu tượng to hẳn lên
-    final few = items.length <= 3;
-    final labelSize = few ? 16.0 : 11.5;
+    // Ít tab (chế độ đơn giản) thì chữ dưới biểu tượng to hẳn lên;
+    // 7 tab (bật Sổ công) thì nhỏ lại một chút cho vừa
+    final n = items.length;
+    final few = n <= 4;
+    final labelSize = n <= 3 ? 16.0 : n == 4 ? 14.5 : n <= 6 ? 11.5 : 10.5;
     // Thanh tab cao cố định: 6 tab thì giữ cỡ chữ gốc (biểu tượng đã đủ
     // to), 3 tab thì cho chữ to thêm
     return MediaQuery.withClampedTextScaling(
@@ -387,8 +404,14 @@ class _BumpTabBar extends StatelessWidget {
                         // nhãn chữ nằm sát đáy
                         Positioned(
                           bottom: 8,
+                          left: 1,
+                          right: 1,
+                          // chữ dài quá ô thì tự thu nhỏ, không tràn sang ô bên
+                          child: FittedBox(
+                          fit: BoxFit.scaleDown,
                           child: Text(
                             label,
+                            maxLines: 1,
                             style: TextStyle(
                               fontSize: selected ? labelSize + 1 : labelSize,
                               fontWeight:
@@ -397,6 +420,7 @@ class _BumpTabBar extends StatelessWidget {
                                   ? AppColors.primary
                                   : AppColors.textMuted,
                             ),
+                          ),
                           ),
                         ),
                         // biểu tượng: chọn thì thành hình tròn NỔI BÁN CUNG

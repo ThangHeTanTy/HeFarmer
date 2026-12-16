@@ -10,6 +10,7 @@ import '../services/vn_places.dart';
 import '../theme.dart';
 import '../widgets/update_dialog.dart';
 import 'my_commodities_screen.dart';
+import 'so_cong/sao_luu.dart';
 
 /// Màn hình HỒ SƠ: tên để app chào, ảnh đại diện, và "Vị trí của tôi" —
 /// tab Thời tiết ưu tiên vị trí này thay GPS, tab Giá dùng nó để chọn ra
@@ -273,6 +274,8 @@ class _ProfileView extends StatelessWidget {
         const SizedBox(height: 24),
         const _DisplaySettings(),
         const SizedBox(height: 22),
+        const _SoCongSettings(),
+        const SizedBox(height: 22),
         // ----- Phiên bản & cập nhật -----
         OutlinedButton(
           onPressed: () => showUpdateDialog(context),
@@ -483,6 +486,72 @@ class _ScaleButton extends StatelessWidget {
             ),
           ]),
         ),
+      ),
+    );
+  }
+}
+
+// ================== SỔ CÔNG ==================
+
+/// Bật Sổ công (ai có thuê người làm vụ mùa) + sao lưu sổ
+class _SoCongSettings extends StatelessWidget {
+  const _SoCongSettings();
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<AppSettings>(
+      valueListenable: appSettings,
+      builder: (context, st, _) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Container(
+            padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
+            decoration: BoxDecoration(
+              color: st.soCong ? AppColors.primaryLight : AppColors.card,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(
+                  color: st.soCong ? AppColors.primary : AppColors.border,
+                  width: st.soCong ? 2 : 1),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(children: [
+                  const Text('📒', style: TextStyle(fontSize: 30)),
+                  const SizedBox(width: 10),
+                  const Expanded(
+                    child: Text('Sổ công',
+                        style: TextStyle(
+                            fontSize: AppFont.big,
+                            fontWeight: FontWeight.w900,
+                            color: AppColors.text)),
+                  ),
+                  Transform.scale(
+                    scale: 1.25,
+                    child: Switch(
+                      value: st.soCong,
+                      activeTrackColor: AppColors.primary,
+                      onChanged: setSoCong,
+                    ),
+                  ),
+                ]),
+                const SizedBox(height: 4),
+                const Text(
+                  'Ghi ngày công, việc khoán, tiền ứng khi thuê người làm vụ mùa. '
+                  'Bật thì thanh dưới có thêm mục Sổ công. Tắt đi sổ vẫn giữ nguyên.',
+                  style: TextStyle(
+                      fontSize: AppFont.small,
+                      color: AppColors.textMuted,
+                      height: 1.35),
+                ),
+              ],
+            ),
+          ),
+          if (st.soCong) ...[
+            const SizedBox(height: 12),
+            const TheSaoLuu(),
+          ],
+        ],
       ),
     );
   }

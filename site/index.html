@@ -102,6 +102,9 @@
               font-size: 26px; margin-bottom: 10px; background: var(--tile); }
   .card h3 { margin: 0 0 4px; font-size: 19px; }
   .card p { margin: 0; color: var(--muted); font-size: 17px; }
+  .card.wide { grid-column: 1 / -1; border: 2px solid var(--primary); }
+  .moi { font-size: 13px; font-weight: 800; color: var(--on-primary); background: var(--primary);
+         padding: 2px 8px; border-radius: 999px; vertical-align: middle; }
 
   /* Ảnh chụp app */
   .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
@@ -204,6 +207,7 @@
   <h2>Làm được gì</h2>
   <p class="sub">Mọi con số đều kèm lời giải thích, không phải tự nhẩm.</p>
   <div class="grid">
+    <div class="card wide"><div class="ic">📒</div><h3>Sổ công <span class="moi">Mới</span></h3><p>Thuê người làm vụ mùa? Chấm công cả ngày / nửa ngày, ghi việc khoán, tiền ứng — app tính sẵn còn phải trả mỗi người bao nhiêu, gửi phiếu công qua Zalo cho người làm kiểm tra.</p></div>
     <div class="card"><div class="ic">🌱</div><h3>Giá nông sản</h3><p>Mủ cao su (theo độ TSC), cà phê nhân xô, hồ tiêu, ngô, khoai lang, khoai mì, đậu phộng, đậu nành.</p></div>
     <div class="card"><div class="ic">🐓</div><h3>Giá vật nuôi</h3><p>Heo hơi theo miền, gà, vịt, ngan, trứng (đồng/quả), bò và dê hơi.</p></div>
     <div class="card"><div class="ic">🧪</div><h3>Giá vật tư</h3><p>Phân bón (Ure, DAP, Kali, NPK) và thức ăn chăn nuôi — thấy được cả hai đầu lãi lỗ.</p></div>
@@ -292,6 +296,18 @@
         <li><b>🔠 Cỡ chữ</b>: Vừa, To, Rất to — đổi là cả app to lên ngay.</li>
         <li><b>🧓 Chế độ đơn giản</b>: chỉ còn 3 mục. Chọn những thứ bác trồng, nuôi, mục <b>Giá của tôi</b> chỉ hiện đúng những thứ đó.</li>
         <li><b>🔄 Kiểm tra cập nhật</b> và số phiên bản đang dùng.</li>
+      </ul>
+    </div>
+    <div class="card wide">
+      <h3>📒 Sổ công — cho ai thuê người làm vụ mùa</h3>
+      <ul>
+        <li><b>Bật</b>: mục <b>Tôi</b> → công tắc <b>Sổ công</b>. Thanh dưới có thêm mục Sổ công.</li>
+        <li><b>Bắt đầu vụ</b>: đặt tên (ví dụ “Vụ cà phê 2026”) và giá một ngày công, rồi <b>Thêm người</b> — mỗi người một đơn giá riêng được.</li>
+        <li><b>Chấm công hôm nay</b>: chạm <b>Cả ngày</b>, <b>Nửa ngày</b> hay <b>Nghỉ</b> cho từng người — chạm là ghi ngay. Mũi tên ← để sửa ngày trước.</li>
+        <li><b>Việc khoán</b>: giao trọn việc với số tiền đã chốt; xong việc bấm <b>Đánh dấu đã xong</b> mới tính tiền.</li>
+        <li><b>Đưa tiền</b>: chọn người, <b>Ứng trước</b> hay <b>Trả công</b>, bấm số trên bàn phím to. Nút <b>Trả hết</b> điền sẵn số còn nợ.</li>
+        <li><b>Chạm tên một người</b>: xem đủ ngày công, tiền đã đưa, còn phải trả; <b>🔊 Đọc to</b> hoặc <b>Gửi phiếu</b> qua Zalo.</li>
+        <li><b>Sao lưu</b>: mục Tôi → <b>Gửi file sao lưu</b>, chọn Zalo → Cloud của tôi. Đổi máy thì <b>Khôi phục từ file</b>.</li>
       </ul>
     </div>
   </div>
