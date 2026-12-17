@@ -11,6 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 const _textScaleKey = 'text_scale_v1';
 const _simpleModeKey = 'simple_mode_v1';
 const _myCommoditiesKey = 'my_commodities_v1';
+const _soCongKey = 'so_cong_on_v1';
 
 /// Các mức cỡ chữ cho bác chọn
 const textScaleChoices = <(String, double)>[
@@ -27,22 +28,26 @@ class AppSettings {
   final double textScale;
   final bool simpleMode;
   final List<String> myCommodities; // id mặt hàng, theo thứ tự bác chọn
+  final bool soCong; // bật Sổ công (ghi công người làm thuê)
 
   const AppSettings({
     this.textScale = 1.0,
     this.simpleMode = false,
     this.myCommodities = const [],
+    this.soCong = false,
   });
 
   AppSettings copyWith({
     double? textScale,
     bool? simpleMode,
     List<String>? myCommodities,
+    bool? soCong,
   }) =>
       AppSettings(
         textScale: textScale ?? this.textScale,
         simpleMode: simpleMode ?? this.simpleMode,
         myCommodities: myCommodities ?? this.myCommodities,
+        soCong: soCong ?? this.soCong,
       );
 }
 
@@ -68,6 +73,7 @@ Future<void> loadSettings() async {
       textScale: textScaleChoices.any((c) => c.$2 == scale) ? scale : 1.0,
       simpleMode: prefs.getBool(_simpleModeKey) ?? false,
       myCommodities: prefs.getStringList(_myCommoditiesKey) ?? const [],
+      soCong: prefs.getBool(_soCongKey) ?? false,
     );
   } catch (_) {
     // giữ mặc định
@@ -84,6 +90,12 @@ Future<void> setSimpleMode(bool on) async {
   appSettings.value = appSettings.value.copyWith(simpleMode: on);
   final prefs = await SharedPreferences.getInstance();
   await prefs.setBool(_simpleModeKey, on);
+}
+
+Future<void> setSoCong(bool on) async {
+  appSettings.value = appSettings.value.copyWith(soCong: on);
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.setBool(_soCongKey, on);
 }
 
 Future<void> setMyCommodities(List<String> ids) async {

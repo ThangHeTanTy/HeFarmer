@@ -69,6 +69,22 @@ sang hồ sơ mới rồi **xoá hẳn mật khẩu băm** khỏi máy.
   tôi" chỉ hiện đúng những mặt hàng đó, chữ trên thanh tab cũng to hơn.
 - Giá cũ luôn ghi rõ ngày: *"⏰ Đây là giá ngày 07/11 — hôm nay chưa có giá mới."*
 
+### 📒 Sổ công (bật trong tab "Tôi")
+Cho bà con thuê người làm vụ mùa: ghi ngày công, việc khoán, tiền ứng; cuối vụ
+app tính sẵn **còn phải trả mỗi người bao nhiêu**.
+- **Chấm công**: mỗi người ba nút to *Cả ngày / Nửa ngày / Nghỉ*, nút
+  "Cả nhóm làm cả ngày"; chạm là ghi ngay, sửa được ngày trước.
+- **Giá riêng từng người**; đổi giá giữa vụ thì **ngày cũ giữ giá cũ**.
+- **Việc khoán** (giao trọn việc, chốt số tiền) chỉ tính khi đánh dấu xong;
+  khoán cho nhóm thì ghi người đại diện.
+- **Đưa tiền** (ứng / trả công) bằng bàn phím số to, nút "Trả hết".
+- **Phiếu công**: ảnh biên nhận có số tiền bằng chữ, gửi qua Zalo cho người làm
+  kiểm tra; nút 🔊 đọc to.
+- **Sao lưu**: gửi file sổ cho chính mình qua Zalo/Drive, nhắc sau 7 ngày chưa
+  sao lưu; đổi máy thì "Khôi phục từ file". Hết vụ thì "Kết thúc vụ", xem lại ở
+  "Vụ cũ", mở vụ mới giữ được danh sách người làm.
+- Sổ để bà con tự theo dõi, không phải chứng từ.
+
 ### Tiện ích dùng chung ở mọi thẻ giá
 | | |
 |---|---|
@@ -181,13 +197,16 @@ Chi tiết: [docs/PHAT_HANH.md](docs/PHAT_HANH.md).
 
 ```
 lib/
-├── main.dart                     # 6 tab, thanh tab bán cung nổi, màn hình chào
+├── main.dart                     # 6–7 tab, thanh tab bán cung nổi, màn hình chào
 ├── theme.dart                    # màu sắc & cỡ chữ gốc (người dùng chỉnh thêm ở tab Tôi)
 ├── screens/
 │   ├── price_screen.dart         # màn hình giá (dùng chung 4 tab giá)
 │   ├── weather_screen.dart       # thời tiết + gợi ý việc nhà nông + bản đồ
 │   ├── account_screen.dart       # hồ sơ: tên, avatar, vị trí, cỡ chữ, chế độ đơn giản
 │   ├── my_commodities_screen.dart # chọn "mặt hàng của tôi"
+│   ├── so_cong_screen.dart       # tab Sổ công: tạo vụ, tổng tiền, người làm, vụ cũ
+│   ├── so_cong/                  # chấm công, từng người + phiếu công, đưa tiền,
+│   │                             #   việc khoán, sao lưu, phần dùng chung
 │   └── alert_screen.dart         # hộp thoại báo giá & máy tính tiền bán
 ├── widgets/
 │   ├── price_chart.dart          # biểu đồ giá tự vẽ (không dùng thư viện ngoài)
@@ -199,6 +218,8 @@ lib/
     ├── price_server.dart         # định dạng JSON của máy chủ giá
     ├── price_service.dart        # máy chủ -> tự tải -> giá cũ; tải sẵn ngầm
     ├── history_store.dart        # lịch sử giá trong SQLite
+    ├── so_cong.dart              # sổ công: kiểu dữ liệu + cách tính tiền (thuần Dart)
+    ├── so_cong_store.dart        # sổ công trong SQLite riêng + file sao lưu JSON
     ├── local_price.dart          # chọn vùng giá gần "Vị trí của tôi" nhất
     ├── weather_service.dart      # vị trí thiết bị + Open-Meteo
     ├── farm_advice.dart          # dịch thời tiết thành lời khuyên công việc
@@ -208,7 +229,7 @@ lib/
     ├── settings_service.dart     # cỡ chữ, chế độ đơn giản, mặt hàng của tôi
     ├── updater.dart              # cập nhật từ GitHub Releases (kiểm SHA-256)
     └── vn_places.dart            # 34 tỉnh/thành + tìm địa danh có gợi ý
-test/                             # ~100 test: bóc tách giá, cảnh báo, SQLite, máy chủ, giá gần nhà…
+test/                             # ~140 test: bóc tách giá, cảnh báo, SQLite, máy chủ, giá gần nhà, sổ công…
 tool/
 └── build_prices.dart             # công cụ tổng hợp giá chạy trên GitHub Actions
 .github/workflows/
