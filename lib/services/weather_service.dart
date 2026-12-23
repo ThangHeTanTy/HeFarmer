@@ -22,7 +22,9 @@ class DailyForecast {
   final int tMin;
   final int rain; // %
   final String desc;
-  const DailyForecast(this.date, this.tMax, this.tMin, this.rain, this.desc);
+  final double? rainMm; // lượng mưa cả ngày (mm), có thể thiếu
+  const DailyForecast(this.date, this.tMax, this.tMin, this.rain, this.desc,
+      {this.rainMm});
 }
 
 class WeatherData {
@@ -113,7 +115,7 @@ Future<WeatherData> fetchWeather(double latitude, double longitude) async {
     '?latitude=$latitude&longitude=$longitude'
     '&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code,precipitation'
     '&hourly=precipitation_probability,temperature_2m'
-    '&daily=precipitation_probability_max,temperature_2m_max,temperature_2m_min,weather_code'
+    '&daily=precipitation_probability_max,temperature_2m_max,temperature_2m_min,weather_code,precipitation_sum'
     '&forecast_days=4&timezone=auto&wind_speed_unit=kmh',
   );
   final res = await http.get(url).timeout(const Duration(seconds: 15));
@@ -137,6 +139,7 @@ Future<WeatherData> fetchWeather(double latitude, double longitude) async {
 
   final dailyRaw = data['daily'] as Map<String, dynamic>;
   final dailyTimes = (dailyRaw['time'] as List).cast<String>();
+  final mm = dailyRaw['precipitation_sum'] as List?;
   final daily = <DailyForecast>[];
   for (var i = 0; i < dailyTimes.length; i++) {
     daily.add(DailyForecast(
@@ -145,6 +148,7 @@ Future<WeatherData> fetchWeather(double latitude, double longitude) async {
       (dailyRaw['temperature_2m_min'][i] as num).round(),
       ((dailyRaw['precipitation_probability_max'][i] as num?) ?? 0).round(),
       _weatherCodes[(dailyRaw['weather_code'][i] as num).toInt()] ?? '—',
+      rainMm: (mm?[i] as num?)?.toDouble(),
     ));
   }
 

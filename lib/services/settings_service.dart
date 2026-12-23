@@ -5,13 +5,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// ngay (không cần khởi động lại).
 ///
 ///  - Cỡ chữ: Vừa / To / Rất to (nhân thêm vào cỡ chữ của điện thoại).
-///  - Chế độ đơn giản: chỉ còn 3 tab "Giá của tôi", "Thời tiết", "Tôi";
+///  - Chế độ đơn giản: thanh dưới chỉ còn "Giá của tôi", "Thời tiết", "Tôi";
 ///    tab "Giá của tôi" chỉ hiện những mặt hàng bác tự chọn.
 
 const _textScaleKey = 'text_scale_v1';
 const _simpleModeKey = 'simple_mode_v1';
 const _myCommoditiesKey = 'my_commodities_v1';
 const _soCongKey = 'so_cong_on_v1';
+const chamSocKey = 'cham_soc_on_v1'; // chạy nền cũng đọc khoá này
 
 /// Các mức cỡ chữ cho bác chọn
 const textScaleChoices = <(String, double)>[
@@ -29,12 +30,14 @@ class AppSettings {
   final bool simpleMode;
   final List<String> myCommodities; // id mặt hàng, theo thứ tự bác chọn
   final bool soCong; // bật Sổ công (ghi công người làm thuê)
+  final bool chamSoc; // bật mục Chăm sóc (bản thử)
 
   const AppSettings({
     this.textScale = 1.0,
     this.simpleMode = false,
     this.myCommodities = const [],
     this.soCong = false,
+    this.chamSoc = false,
   });
 
   AppSettings copyWith({
@@ -42,12 +45,14 @@ class AppSettings {
     bool? simpleMode,
     List<String>? myCommodities,
     bool? soCong,
+    bool? chamSoc,
   }) =>
       AppSettings(
         textScale: textScale ?? this.textScale,
         simpleMode: simpleMode ?? this.simpleMode,
         myCommodities: myCommodities ?? this.myCommodities,
         soCong: soCong ?? this.soCong,
+        chamSoc: chamSoc ?? this.chamSoc,
       );
 }
 
@@ -74,6 +79,7 @@ Future<void> loadSettings() async {
       simpleMode: prefs.getBool(_simpleModeKey) ?? false,
       myCommodities: prefs.getStringList(_myCommoditiesKey) ?? const [],
       soCong: prefs.getBool(_soCongKey) ?? false,
+      chamSoc: prefs.getBool(chamSocKey) ?? false,
     );
   } catch (_) {
     // giữ mặc định
@@ -96,6 +102,12 @@ Future<void> setSoCong(bool on) async {
   appSettings.value = appSettings.value.copyWith(soCong: on);
   final prefs = await SharedPreferences.getInstance();
   await prefs.setBool(_soCongKey, on);
+}
+
+Future<void> setChamSoc(bool on) async {
+  appSettings.value = appSettings.value.copyWith(chamSoc: on);
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.setBool(chamSocKey, on);
 }
 
 Future<void> setMyCommodities(List<String> ids) async {

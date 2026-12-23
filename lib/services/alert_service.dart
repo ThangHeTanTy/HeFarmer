@@ -5,6 +5,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:workmanager/workmanager.dart';
 
+import 'cham_soc_store.dart';
 import 'price_service.dart';
 
 /// CẢNH BÁO GIÁ
@@ -23,6 +24,7 @@ import 'price_service.dart';
 const _alertsKey = 'price_alerts_v1';
 const _lastNotifyKey = 'alert_last_notify_v1';
 const _legacyDailyReminderId = 9001; // lời nhắc hằng ngày của bản cũ
+const _chamSocNotifyId = 9101;
 const _bgTaskName = 'hefarmer_kiem_tra_gia';
 
 /// Một mức cảnh báo cho 1 mặt hàng
@@ -223,15 +225,39 @@ void alertCallbackDispatcher() {
     } catch (e) {
       debugPrint('Kiểm tra giá chạy nền lỗi: $e');
     }
+    try {
+      await _nhacChamSoc();
+    } catch (e) {
+      debugPrint('Nhắc việc chăm sóc lỗi: $e');
+    }
     // Luôn báo "xong": lỗi mạng thì lần sau (3 giờ nữa) thử lại
     return true;
   });
 }
 
+/// Nhắc việc chăm sóc cây, con: mỗi tuần một thông báo, chỉ khi có việc
+Future<void> _nhacChamSoc() async {
+  final nhac = await cauNhacTuan();
+  if (nhac == null) return;
+  await _notifier.show(
+    _chamSocNotifyId,
+    nhac.tieuDe,
+    nhac.noiDung,
+    const NotificationDetails(
+      android: AndroidNotificationDetails(
+        'cham_soc',
+        'Việc chăm sóc',
+        channelDescription: 'Mỗi tuần một lần, nhắc việc của vườn và đàn',
+      ),
+    ),
+  );
+  await ghiDaNhacTuan();
+}
+
 bool _workmanagerReady = false;
 
-/// Bật/tắt việc kiểm tra giá chạy nền theo danh sách cảnh báo hiện có.
-/// Gọi lại mỗi khi bác thêm/xoá cảnh báo.
+/// Bật/tắt chạy nền: cần khi có cảnh báo giá, hoặc có vườn/đàn để nhắc việc.
+/// Gọi lại mỗi khi bác thêm/xoá cảnh báo hay vườn/đàn.
 Future<void> setupBackgroundCheck() async {
   try {
     // Bản cũ dùng lời nhắc hằng ngày thay cho chạy nền -> gỡ đi
@@ -242,7 +268,8 @@ Future<void> setupBackgroundCheck() async {
       _workmanagerReady = true;
     }
     final alerts = await loadAlerts();
-    if (alerts.where((a) => a.enabled).isEmpty) {
+    if (alerts.where((a) => a.enabled).isEmpty &&
+        !await canNhacChamSoc()) {
       await Workmanager().cancelByUniqueName(_bgTaskName);
       return;
     }

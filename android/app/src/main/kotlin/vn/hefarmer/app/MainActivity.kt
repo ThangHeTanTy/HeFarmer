@@ -1,6 +1,7 @@
 package vn.hefarmer.app
 
 import android.content.Intent
+import android.net.Uri
 import androidx.core.content.FileProvider
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -13,6 +14,19 @@ class MainActivity : FlutterActivity() {
     // Flutter nang cap. Dart goi o lib/services/updater.dart.
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        // Kenh hefarmer/goi: mo ban phim goi voi so dien san (thu y, khuyen
+        // nong). ACTION_DIAL khong can quyen goi dien, bac tu bam nut goi.
+        // Dart goi o lib/services/cham_soc_store.dart.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "hefarmer/goi")
+            .setMethodCallHandler { call, result ->
+                if (call.method == "quay") try {
+                    val so = Uri.fromParts("tel", call.argument<String>("so")!!, null)
+                    startActivity(Intent(Intent.ACTION_DIAL, so))
+                    result.success(null)
+                } catch (e: Exception) {
+                    result.error("goi", e.message, null)
+                } else result.notImplemented()
+            }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "hefarmer/update")
             .setMethodCallHandler { call, result ->
                 when (call.method) {

@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'dart:async';
 
 import 'screens/account_screen.dart';
+import 'screens/cham_soc_screen.dart';
+import 'screens/gia_screen.dart';
 import 'screens/my_commodities_screen.dart';
 import 'screens/price_screen.dart';
 import 'screens/so_cong_screen.dart';
@@ -83,10 +85,7 @@ class _TabSpec {
 }
 
 const _fullTabs = [
-  _TabSpec('crop', '🌱', 'Nông sản', 'Giá nông sản cây công nghiệp'),
-  _TabSpec('livestock', '🐓', 'Vật nuôi', 'Giá vật nuôi'),
-  _TabSpec('inputs', '🧪', 'Vật tư', 'Giá vật tư đầu vào'),
-  _TabSpec('metals', '🪙', 'Vàng bạc', 'Giá vàng - bạc'),
+  _TabSpec('gia', '💰', 'Giá', 'Giá hôm nay'),
   _TabSpec('weather', '⛅', 'Thời tiết', 'Dự báo thời tiết'),
   _TabSpec('account', '👤', 'Tôi', 'Hồ sơ của tôi'),
 ];
@@ -94,7 +93,11 @@ const _fullTabs = [
 /// Tab Sổ công: chỉ hiện khi bác bật trong mục Tôi
 const _soCongTab = _TabSpec('socong', '📒', 'Sổ công', 'Sổ công');
 
-/// CHẾ ĐỘ ĐƠN GIẢN: chỉ 3 tab, chữ trên thanh tab to hơn
+/// Tab Chăm sóc (bản thử): chỉ hiện khi bác bật trong mục Tôi
+const _chamSocTab =
+    _TabSpec('chamsoc', '🌿', 'Chăm sóc', 'Chăm sóc cây, con');
+
+/// CHẾ ĐỘ ĐƠN GIẢN: giá chỉ còn những thứ bác chọn
 const _simpleTabs = [
   _TabSpec('mine', '🌾', 'Giá của tôi', 'Giá của tôi'),
   _TabSpec('weather', '⛅', 'Thời tiết', 'Dự báo thời tiết'),
@@ -117,12 +120,18 @@ class _HomePageState extends State<HomePage> {
   late final Set<String> _daMo = {_tabs.first.id};
   late bool _simple = appSettings.value.simpleMode;
   late bool _soCong = appSettings.value.soCong;
+  late bool _chamSoc = appSettings.value.chamSoc;
 
-  /// Bộ tab theo cài đặt; bật Sổ công thì thêm tab "Sổ công" trước tab Tôi
+  /// Bộ tab theo cài đặt: Giá, [Chăm sóc], Thời tiết, [Sổ công], Tôi
   List<_TabSpec> get _tabs {
-    final base = _simple ? _simpleTabs : _fullTabs;
-    if (!_soCong) return base;
-    return [...base.take(base.length - 1), _soCongTab, base.last];
+    final [gia, thoiTiet, toi] = _simple ? _simpleTabs : _fullTabs;
+    return [
+      gia,
+      if (_chamSoc) _chamSocTab,
+      thoiTiet,
+      if (_soCong) _soCongTab,
+      toi,
+    ];
   }
 
   // ---- Màn hình chào (intro) ----
@@ -157,12 +166,14 @@ class _HomePageState extends State<HomePage> {
     super.dispose();
   }
 
-  /// Bật/tắt chế độ đơn giản hay Sổ công (bác đang ở tab Tôi) -> đổi bộ
+  /// Bật/tắt chế độ đơn giản, Chăm sóc hay Sổ công (bác đang ở tab Tôi) -> đổi bộ
   /// tab, vẫn đứng ở tab đang mở. Đổi mặt hàng của tôi -> tab "Giá của tôi"
   /// tự dựng lại.
   void _onSettingsChanged() {
     final st = appSettings.value;
-    if (st.simpleMode == _simple && st.soCong == _soCong) {
+    if (st.simpleMode == _simple &&
+        st.soCong == _soCong &&
+        st.chamSoc == _chamSoc) {
       setState(() {});
       return;
     }
@@ -170,6 +181,7 @@ class _HomePageState extends State<HomePage> {
     setState(() {
       _simple = st.simpleMode;
       _soCong = st.soCong;
+      _chamSoc = st.chamSoc;
       final i = _tabs.indexWhere((t) => t.id == dangMo);
       _index = i >= 0 ? i : _tabs.indexWhere((t) => t.id == 'account');
       _daMo.add(_tabs[_index].id);
@@ -238,20 +250,13 @@ class _HomePageState extends State<HomePage> {
   /// việc làm mới do refreshTick quyết định.
   Widget _trangTab(String id) {
     final tick = _ticks[id] ?? 0;
-    final first = id == _tabs.first.id;
-    PriceScreen price(String title, List<Commodity> list) => PriceScreen(
-          key: ValueKey(id),
-          title: title,
-          commodityList: list,
-          cacheKey: id,
-          onDataLoaded: first ? _khiTabDauTaiXong : null,
-          refreshTick: tick,
-        );
     return switch (id) {
-      'crop' => price('Giá nông sản hôm nay', commodities),
-      'livestock' => price('Giá vật nuôi hôm nay', livestockCommodities),
-      'inputs' => price('Giá vật tư đầu vào', inputCommodities),
-      'metals' => price('Giá vàng, bạc hôm nay', metalsCommodities),
+      'gia' => GiaScreen(
+          key: const ValueKey('gia'),
+          onDataLoaded: _khiTabDauTaiXong,
+          refreshTick: tick),
+      'chamsoc' =>
+        ChamSocScreen(key: const ValueKey('chamsoc'), refreshTick: tick),
       'mine' => _myPrices(tick),
       'weather' =>
         WeatherScreen(key: const ValueKey('weather'), refreshTick: tick),
@@ -369,13 +374,12 @@ class _BumpTabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Ít tab (chế độ đơn giản) thì chữ dưới biểu tượng to hẳn lên;
-    // 7 tab (bật Sổ công) thì nhỏ lại một chút cho vừa
+    // Có từ 3 đến 5 tab; càng ít tab thì chữ dưới biểu tượng càng to
     final n = items.length;
     final few = n <= 4;
-    final labelSize = n <= 3 ? 16.0 : n == 4 ? 14.5 : n <= 6 ? 11.5 : 10.5;
-    // Thanh tab cao cố định: 6 tab thì giữ cỡ chữ gốc (biểu tượng đã đủ
-    // to), 3 tab thì cho chữ to thêm
+    final labelSize = n <= 3 ? 16.0 : n == 4 ? 14.5 : 13.0;
+    // Thanh tab cao cố định: 5 tab thì giữ cỡ chữ gốc, ít hơn thì cho chữ
+    // to thêm
     return MediaQuery.withClampedTextScaling(
       maxScaleFactor: few ? 1.2 : 1.0,
       child: Container(

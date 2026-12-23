@@ -51,6 +51,12 @@ jobs:
       - name: Tổng hợp giá
         run: dart run tool/build_prices.dart --previous previous-data --out price-data
 
+      # Cẩm nang chăm sóc: app hỏi mỗi ngày một lần, thấy `version` lớn hơn
+      # thì tải về. Sửa nội dung trên main là bà con nhận được, không cần
+      # phát hành app mới.
+      - name: Kèm cẩm nang chăm sóc
+        run: cp assets/cham_soc/cam_nang.json price-data/cam_nang.json
+
       # Đăng thành 1 commit duy nhất (ghi đè) để kho mã không phình to
       - name: Đăng lên nhánh data
         working-directory: price-data
