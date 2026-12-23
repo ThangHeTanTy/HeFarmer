@@ -327,8 +327,8 @@ Future<bool> syncServerHistory(String commodityId) async {
 
 bool _prefetchDone = false;
 
-/// Sau khi tab đầu tiên có dữ liệu, gọi hàm này để LẦN LƯỢT tải sẵn dữ liệu
-/// của các tab còn lại và cất vào bộ nhớ máy. Nhờ vậy khi bác bấm sang tab
+/// Sau khi nhóm Nông sản có dữ liệu, gọi hàm này để LẦN LƯỢT tải sẵn dữ liệu
+/// của các nhóm giá còn lại (Vật nuôi, Vật tư, Vàng bạc) và cất vào bộ nhớ máy. Nhờ vậy khi bác bấm sang tab
 /// khác là thấy giá NGAY, không phải chờ tải lại từ đầu.
 ///
 /// Cố ý tải LẦN LƯỢT (không cùng lúc) và nghỉ giữa mỗi tab để máy còn sức

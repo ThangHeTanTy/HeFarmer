@@ -33,6 +33,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/icon/icon.png
+    - assets/cham_soc/cam_nang.json
 
 # Cấu hình sinh icon app: chạy  dart run flutter_launcher_icons
 flutter_launcher_icons:

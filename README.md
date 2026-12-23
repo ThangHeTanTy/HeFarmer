@@ -64,7 +64,8 @@ sang hồ sơ mới rồi **xoá hẳn mật khẩu băm** khỏi máy.
   chữ của điện thoại (không bao giờ nhỏ hơn cỡ bác đã đặt trong máy). Con số
   giá luôn nằm trên một dòng, chữ to quá thì tự thu nhỏ cho vừa ô — không bị
   ngắt thành "98.50 / 0" gây đọc nhầm.
-- **Chế độ đơn giản** — chỉ còn 3 tab: **Giá của tôi**, Thời tiết, Tôi.
+- **Chế độ đơn giản** — chỉ còn 3 tab: **Giá của tôi**, Thời tiết, Tôi
+  (cộng Chăm sóc, Sổ công nếu bác bật).
   Bác chọn những thứ mình trồng, nuôi (ví dụ cà phê + heo hơi), tab "Giá của
   tôi" chỉ hiện đúng những mặt hàng đó, chữ trên thanh tab cũng to hơn.
 - Giá cũ luôn ghi rõ ngày: *"⏰ Đây là giá ngày 07/11 — hôm nay chưa có giá mới."*
@@ -84,6 +85,19 @@ app tính sẵn **còn phải trả mỗi người bao nhiêu**.
   sao lưu; đổi máy thì "Khôi phục từ file". Hết vụ thì "Kết thúc vụ", xem lại ở
   "Vụ cũ", mở vụ mới giữ được danh sách người làm.
 - Sổ để bà con tự theo dõi, không phải chứng từ.
+
+### 🌿 Chăm sóc — bản thử (bật trong tab "Tôi")
+Mới có **cà phê** và **heo thịt**. Mặc định **tắt**, vì nội dung chưa có cán bộ
+khuyến nông, thú y duyệt; màn hình nào cũng ghi rõ "Bản thử".
+- **Việc tuần này**: khai vườn/đàn vài chạm là app nhắc việc theo tháng, tuổi
+  cây, ngày đem heo về. Bấm "Xong" là thôi nhắc, việc lặp lại thì tự tính ngày
+  tới. Việc bón phân, tưới, phơi có kèm lời khuyên theo dự báo mưa. Mỗi tuần
+  một thông báo.
+- **Thấy dấu hiệu lạ**: chọn theo hình, xem **làm ngay việc gì**, có nút gọi
+  thú y / khuyến nông. App không đoán bệnh thay thú y, không ghi tên hay liều
+  thuốc.
+- **Cẩm nang**: vài trang ngắn, có ghi nguồn.
+- Nội dung nằm sẵn trong app nên không có mạng vẫn xem được.
 
 ### Tiện ích dùng chung ở mọi thẻ giá
 | | |
@@ -130,6 +144,21 @@ Cài đặt (một lần):
   Actions bấm bật lại.
 - Muốn dùng máy chủ khác: build với
   `--dart-define=PRICE_DATA_URL=https://địa-chỉ-của-bạn`.
+
+### Cẩm nang chăm sóc: sửa nội dung, duyệt nội dung
+
+Toàn bộ nội dung mục Chăm sóc nằm trong `assets/cham_soc/cam_nang.json`, không
+nằm trong mã. Sửa file này trên `main` thì lần chạy "Cập nhật giá" kế tiếp chép
+nó sang nhánh `data`, app hỏi mỗi ngày một lần và tự lấy về, **không cần phát
+hành bản mới**.
+
+1. Sửa nội dung, **tăng số `version`** (app chỉ nhận số lớn hơn).
+2. Chạy `dart run tool/ban_duyet.dart` để soạn lại
+   [docs/CHAM_SOC_DUYET.md](docs/CHAM_SOC_DUYET.md) — bản in cho cán bộ khuyến
+   nông, thú y đánh dấu đúng/sai từng mục.
+3. Duyệt xong thì ghi người duyệt vào `duyet`, ví dụ
+   `"duyet": "Trạm Khuyến nông huyện ..., 03/2027"`. Dòng "Bản thử" trong app
+   tự đổi thành "đã duyệt".
 
 ### Các nguồn
 
@@ -197,16 +226,19 @@ Chi tiết: [docs/PHAT_HANH.md](docs/PHAT_HANH.md).
 
 ```
 lib/
-├── main.dart                     # 6–7 tab, thanh tab bán cung nổi, màn hình chào
+├── main.dart                     # 3–5 tab, thanh tab bán cung nổi, màn hình chào
 ├── theme.dart                    # màu sắc & cỡ chữ gốc (người dùng chỉnh thêm ở tab Tôi)
 ├── screens/
-│   ├── price_screen.dart         # màn hình giá (dùng chung 4 tab giá)
+│   ├── gia_screen.dart           # tab Giá: 4 nhóm nông sản, vật nuôi, vật tư, vàng bạc
+│   ├── price_screen.dart         # danh sách thẻ giá của một nhóm
 │   ├── weather_screen.dart       # thời tiết + gợi ý việc nhà nông + bản đồ
 │   ├── account_screen.dart       # hồ sơ: tên, avatar, vị trí, cỡ chữ, chế độ đơn giản
 │   ├── my_commodities_screen.dart # chọn "mặt hàng của tôi"
 │   ├── so_cong_screen.dart       # tab Sổ công: tạo vụ, tổng tiền, người làm, vụ cũ
 │   ├── so_cong/                  # chấm công, từng người + phiếu công, đưa tiền,
 │   │                             #   việc khoán, sao lưu, phần dùng chung
+│   ├── cham_soc_screen.dart      # tab Chăm sóc: việc tuần này của từng vườn, đàn
+│   ├── cham_soc/                 # khai vườn, xem việc, dấu hiệu lạ, cẩm nang, hình vẽ
 │   └── alert_screen.dart         # hộp thoại báo giá & máy tính tiền bán
 ├── widgets/
 │   ├── price_chart.dart          # biểu đồ giá tự vẽ (không dùng thư viện ngoài)
@@ -220,6 +252,8 @@ lib/
     ├── history_store.dart        # lịch sử giá trong SQLite
     ├── so_cong.dart              # sổ công: kiểu dữ liệu + cách tính tiền (thuần Dart)
     ├── so_cong_store.dart        # sổ công trong SQLite riêng + file sao lưu JSON
+    ├── cham_soc.dart             # chăm sóc: đọc cẩm nang + tính việc đến hạn (thuần Dart)
+    ├── cham_soc_store.dart       # vườn, đàn đã khai; lấy cẩm nang mới; gọi điện; nhắc tuần
     ├── local_price.dart          # chọn vùng giá gần "Vị trí của tôi" nhất
     ├── weather_service.dart      # vị trí thiết bị + Open-Meteo
     ├── farm_advice.dart          # dịch thời tiết thành lời khuyên công việc
@@ -229,9 +263,10 @@ lib/
     ├── settings_service.dart     # cỡ chữ, chế độ đơn giản, mặt hàng của tôi
     ├── updater.dart              # cập nhật từ GitHub Releases (kiểm SHA-256)
     └── vn_places.dart            # 34 tỉnh/thành + tìm địa danh có gợi ý
-test/                             # ~140 test: bóc tách giá, cảnh báo, SQLite, máy chủ, giá gần nhà, sổ công…
+test/                             # ~190 test: bóc tách giá, cảnh báo, SQLite, máy chủ, giá gần nhà, sổ công, chăm sóc…
 tool/
-└── build_prices.dart             # công cụ tổng hợp giá chạy trên GitHub Actions
+├── build_prices.dart             # công cụ tổng hợp giá chạy trên GitHub Actions
+└── ban_duyet.dart                # soạn bản in nội dung Chăm sóc cho người chuyên môn duyệt
 .github/workflows/
 ├── prices.yml                    # máy chủ giá: 30 phút/lần -> nhánh `data`
 ├── ci.yml                        # analyze + test + build APK
@@ -243,7 +278,7 @@ site/                             # trang tải (GitHub Pages, workflow pages.ym
 
 ## Ghi chú kỹ thuật
 
-- **Độ mượt:** tab đầu tải xong sẽ âm thầm tải sẵn các tab còn lại; các tab đã mở
+- **Độ mượt:** nhóm giá đầu tải xong sẽ âm thầm tải sẵn các nhóm còn lại; các tab đã mở
   được giữ sống trong `IndexedStack` nên quay lại là hiện ngay, đúng vị trí đang
   cuộn; chỉ tải lại khi dữ liệu đã quá 10 phút (kéo xuống để làm mới ngay).
 - **Lịch sử giá:** lưu trong SQLite (`hefarmer.db`), giữ ~3 năm mỗi mặt hàng.
@@ -251,7 +286,7 @@ site/                             # trang tải (GitHub Pages, workflow pages.ym
 - **Chạy nền:** Android WorkManager kiểm tra cảnh báo giá ~3 giờ/lần khi có mạng.
   Một số máy (Xiaomi, Oppo, Vivo…) tiết kiệm pin rất mạnh có thể làm chậm việc
   này; nếu bà con thấy báo trễ, vào Cài đặt → Pin → cho HeFarmer "Không hạn chế".
-- **Riêng tư:** mọi dữ liệu cá nhân (hồ sơ, vị trí, lịch sử giá, cảnh báo) chỉ
+- **Riêng tư:** mọi dữ liệu cá nhân (hồ sơ, vị trí, vườn và đàn, lịch sử giá, cảnh báo) chỉ
   nằm trong máy người dùng. Máy chủ giá chỉ là các file JSON công khai — app
   chỉ **tải về**, không gửi gì lên. Không SDK quảng cáo, không theo dõi. Quyền
   xin: Internet, Vị trí, Thông báo, tự chạy lại sau khi khởi động máy (giữ

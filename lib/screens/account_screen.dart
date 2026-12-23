@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../services/account_service.dart';
+import '../services/alert_service.dart';
 import '../services/price_service.dart';
 import '../services/settings_service.dart';
 import '../services/updater.dart';
@@ -274,7 +275,7 @@ class _ProfileView extends StatelessWidget {
         const SizedBox(height: 24),
         const _DisplaySettings(),
         const SizedBox(height: 22),
-        const _SoCongSettings(),
+        const _MucThem(),
         const SizedBox(height: 22),
         // ----- Phiên bản & cập nhật -----
         OutlinedButton(
@@ -402,7 +403,8 @@ class _DisplaySettings extends StatelessWidget {
                   ]),
                   const SizedBox(height: 4),
                   const Text(
-                    'Chỉ còn 3 mục: Giá của tôi, Thời tiết và Tôi. '
+                    'Thanh dưới chỉ còn Giá của tôi, Thời tiết, Tôi và những mục '
+                    'bác bật thêm. '
                     'Tab "Giá của tôi" chỉ hiện những thứ bác chọn.',
                     style: TextStyle(
                         fontSize: AppFont.small,
@@ -491,11 +493,11 @@ class _ScaleButton extends StatelessWidget {
   }
 }
 
-// ================== SỔ CÔNG ==================
+// ================== MỤC BẬT THÊM ==================
 
-/// Bật Sổ công (ai có thuê người làm vụ mùa) + sao lưu sổ
-class _SoCongSettings extends StatelessWidget {
-  const _SoCongSettings();
+/// Chăm sóc (bản thử) và Sổ công: ai cần thì bật, thanh dưới mới hiện
+class _MucThem extends StatelessWidget {
+  const _MucThem();
 
   @override
   Widget build(BuildContext context) {
@@ -504,48 +506,27 @@ class _SoCongSettings extends StatelessWidget {
       builder: (context, st, _) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Container(
-            padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
-            decoration: BoxDecoration(
-              color: st.soCong ? AppColors.primaryLight : AppColors.card,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(
-                  color: st.soCong ? AppColors.primary : AppColors.border,
-                  width: st.soCong ? 2 : 1),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(children: [
-                  const Text('📒', style: TextStyle(fontSize: 30)),
-                  const SizedBox(width: 10),
-                  const Expanded(
-                    child: Text('Sổ công',
-                        style: TextStyle(
-                            fontSize: AppFont.big,
-                            fontWeight: FontWeight.w900,
-                            color: AppColors.text)),
-                  ),
-                  Transform.scale(
-                    scale: 1.25,
-                    child: Switch(
-                      value: st.soCong,
-                      activeTrackColor: AppColors.primary,
-                      onChanged: setSoCong,
-                    ),
-                  ),
-                ]),
-                const SizedBox(height: 4),
-                const Text(
-                  'Ghi ngày công, việc khoán, tiền ứng khi thuê người làm vụ mùa. '
-                  'Bật thì thanh dưới có thêm mục Sổ công. Tắt đi sổ vẫn giữ nguyên.',
-                  style: TextStyle(
-                      fontSize: AppFont.small,
-                      color: AppColors.textMuted,
-                      height: 1.35),
-                ),
-              ],
-            ),
+          _TheBatTat(
+            icon: '🌿',
+            ten: 'Chăm sóc (bản thử)',
+            moTa: 'Khai trồng gì, nuôi gì, app nhắc việc cần làm và giúp tra '
+                'dấu hiệu bệnh. Đang có cà phê và heo thịt. Bật thì thanh dưới '
+                'có thêm mục Chăm sóc.',
+            bat: st.chamSoc,
+            onChanged: (v) async {
+              await setChamSoc(v);
+              await setupBackgroundCheck(); // để nhắc việc mỗi tuần
+            },
+          ),
+          const SizedBox(height: 12),
+          _TheBatTat(
+            icon: '📒',
+            ten: 'Sổ công',
+            moTa: 'Ghi ngày công, việc khoán, tiền ứng khi thuê người làm vụ '
+                'mùa. Bật thì thanh dưới có thêm mục Sổ công. Tắt đi sổ vẫn '
+                'giữ nguyên.',
+            bat: st.soCong,
+            onChanged: setSoCong,
           ),
           if (st.soCong) ...[
             const SizedBox(height: 12),
@@ -555,6 +536,64 @@ class _SoCongSettings extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Thẻ có công tắc bật/tắt một mục
+class _TheBatTat extends StatelessWidget {
+  final String icon;
+  final String ten;
+  final String moTa;
+  final bool bat;
+  final ValueChanged<bool> onChanged;
+  const _TheBatTat({
+    required this.icon,
+    required this.ten,
+    required this.moTa,
+    required this.bat,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
+        decoration: BoxDecoration(
+          color: bat ? AppColors.primaryLight : AppColors.card,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+              color: bat ? AppColors.primary : AppColors.border,
+              width: bat ? 2 : 1),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(children: [
+              Text(icon, style: const TextStyle(fontSize: 30)),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(ten,
+                    style: const TextStyle(
+                        fontSize: AppFont.big,
+                        fontWeight: FontWeight.w900,
+                        color: AppColors.text)),
+              ),
+              Transform.scale(
+                scale: 1.25,
+                child: Switch(
+                  value: bat,
+                  activeTrackColor: AppColors.primary,
+                  onChanged: onChanged,
+                ),
+              ),
+            ]),
+            const SizedBox(height: 4),
+            Text(moTa,
+                style: const TextStyle(
+                    fontSize: AppFont.small,
+                    color: AppColors.textMuted,
+                    height: 1.35)),
+          ],
+        ),
+      );
 }
 
 // ================== CHỌN VỊ TRÍ (có gợi ý khi gõ) ==================
