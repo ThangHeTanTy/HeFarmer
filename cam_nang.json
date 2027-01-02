@@ -1,0 +1,1132 @@
+{
+  "schema": 1,
+  "version": 2026122301,
+  "duyet": "",
+  "nguon": {
+    "nsc2018": {
+      "ten": "Kỹ thuật sản xuất cà phê vối bền vững và tái canh cà phê vối (tài liệu quốc gia, 2018)",
+      "url": "https://www.globalcoffeeplatform.org/wp-content/uploads/2020/09/Vietnam-NSC.pdf",
+      "daDocBanGoc": true
+    },
+    "langson": {
+      "ten": "Hướng dẫn kỹ thuật chăn nuôi lợn, Sở Nông nghiệp và Môi trường Lạng Sơn",
+      "url": "https://sonnmt.langson.gov.vn/upload/105376/fck/stnmtls/KT%20ch%C4%83n%20nu%C3%B4i%20l%E1%BB%A3n.docx",
+      "daDocBanGoc": true
+    },
+    "vietgahp": {
+      "ten": "Quy trình thực hành chăn nuôi lợn theo VietGAHP",
+      "url": "https://www.2lua.vn/article/quy-trinh-thuc-hanh-chan-nuoi-lon-theo-vietgahp-59c33524e49519d5778b456e.html"
+    },
+    "phutho": {
+      "ten": "Chăn nuôi lợn an toàn sinh học, Sở Nông nghiệp và Môi trường Phú Thọ",
+      "url": "https://sonnmt.phutho.gov.vn/vi/chan-nuoi-thu-y/giai-phap-chan-nuoi-toan-sinh-hoc-doi-voi-chan-nuoi-lon-quy-mo-trang-trai?language_content_entity=vi"
+    },
+    "quangbinh": {
+      "ten": "Kỹ thuật nuôi lợn thịt, Sổ tay nông nghiệp Quảng Bình",
+      "url": "https://skhcn.quangbinh.gov.vn/3cms/upload/khcn/File/SachKhoaHoc/sotaynongnghiep/93.doc"
+    },
+    "luatthuy": {
+      "ten": "Luật Thú y, văn bản hợp nhất 153/2026 (Điều 13, Điều 19)",
+      "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/10/153-vbhn-vpqh.signed.pdf"
+    },
+    "tt07": {
+      "ten": "Danh mục bệnh động vật phải công bố dịch, Thông tư 07/2016/TT-BNNPTNT",
+      "url": "https://files.thuvienphapluat.vn/uploads/doc2htm/00462067_files/attachfile001.doc"
+    },
+    "asf": {
+      "ten": "Bệnh dịch tả lợn châu Phi và giải pháp phòng, chống, tỉnh Thanh Hoá",
+      "url": "https://maulam.thanhhoa.gov.vn/thong-tin-tuyen-truyen/benh-dich-ta-heo-chau-phi-va-giai-phap-phong-chong-hieu-qua-810216"
+    },
+    "lmlm": {
+      "ten": "Hướng dẫn phòng, chống bệnh lở mồm long móng, Sở Nông nghiệp và Môi trường Thanh Hoá",
+      "url": "https://snnmt.thanhhoa.gov.vn/portal/Pages/2025-3-24/Huong-dan-cac-bien-phap-phong-chong-benh-lo-mom-lo0xzx4s.aspx"
+    },
+    "chandoan": {
+      "ten": "Khó chẩn đoán được dịch tả lợn châu Phi, Chăn nuôi Việt Nam dẫn lời Cục Thú y",
+      "url": "https://nhachannuoi.vn/kho-chan-doan-duoc-dich-ta-lon-chau-phi/"
+    }
+  },
+  "loai": [
+    {
+      "id": "caphe",
+      "ten": "Cà phê",
+      "icon": "☕",
+      "nhom": "cay",
+      "phamVi": "Cho cà phê vối (robusta) ở Tây Nguyên. Vùng khác, tháng làm có thể lệch.",
+      "giaiDoan": [
+        {
+          "id": "nam1",
+          "ten": "Mới trồng",
+          "tuNam": 1,
+          "moTa": "Năm trồng mới. Quan trọng nhất là cây sống đều và có bồn giữ nước."
+        },
+        {
+          "id": "nam2",
+          "ten": "Năm thứ hai",
+          "tuNam": 2,
+          "moTa": "Cây đang lớn, chưa cho trái. Lo làm cỏ, bón phân, tạo tán."
+        },
+        {
+          "id": "nam3",
+          "ten": "Năm thứ ba",
+          "tuNam": 3,
+          "moTa": "Năm cuối trước khi cho trái đều. Giữ tán khoẻ và thông thoáng."
+        },
+        {
+          "id": "kinhdoanh",
+          "ten": "Đang cho trái",
+          "tuNam": 4,
+          "moTa": "Mỗi năm một vòng: tỉa cành, tưới, bốn đợt phân, rồi thu hái."
+        }
+      ],
+      "viec": [
+        {
+          "id": "thu_hoach",
+          "ten": "Hái trái chín",
+          "icon": "🧺",
+          "loai": "phoi",
+          "tom": "Hái ba đợt, chín đâu hái đó.",
+          "giaiDoan": ["kinhdoanh"],
+          "thang": [10, 12],
+          "lap": 20,
+          "cach": [
+            "Đợt 1 khi vườn chín khoảng một phần tư. Đợt 2 khi chín quá nửa. Đợt 3 sau đó chừng 20 ngày.",
+            "Trải bạt dưới gốc, lựa trái chín, chừa trái xanh lại trên cành.",
+            "Hái về phơi ngay, đừng để trái tươi quá 2 ngày.",
+            "Gặp mưa thì đổ trái ra trải mỏng, đừng để trong bao."
+          ],
+          "luuY": "Cắn thử nhân: cứng, không còn dấu răng là khô, cất được.",
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "tia_sau_thu",
+          "ten": "Tỉa cành sau thu hoạch",
+          "icon": "✂️",
+          "tom": "Bỏ cành khô, cành bệnh, cành yếu.",
+          "giaiDoan": ["kinhdoanh"],
+          "thang": [1, 2],
+          "cach": [
+            "Cắt cành khô, cành gãy, cành sâu bệnh.",
+            "Cắt cành yếu, cành đã mang trái chỉ còn vài lá ở đầu.",
+            "Cắt cành chạm đất, cành mọc đâm vào thân.",
+            "Nhặt hết trái sót trên cây và dưới đất, kẻo mọt đục trái lan sang vụ sau."
+          ],
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "tuoi_dau",
+          "ten": "Tưới đợt đầu cho cây ra hoa",
+          "icon": "💧",
+          "loai": "tuoi",
+          "tom": "Chờ nụ hoa đủ lớn rồi mới tưới.",
+          "giaiDoan": ["kinhdoanh"],
+          "thang": [1, 2],
+          "cach": [
+            "Ra vườn nhìn nụ hoa ở những đốt ngoài cùng của cành.",
+            "Nụ màu trắng ngà, dài 1–1,5 cm, ban ngày lá hơi rũ là tưới được.",
+            "Tưới gốc thì mỗi gốc nhiều nhất khoảng 400 lít một lần."
+          ],
+          "luuY": "Tưới sớm quá thì hoa nở lai rai, trái chín không đều. Nhưng cây đã héo rũ thì phải tưới ngay, đừng chờ nụ.",
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "tuoi_con",
+          "ten": "Tưới cho cây chưa cho trái",
+          "icon": "💧",
+          "loai": "tuoi",
+          "tom": "Mùa khô, 20–25 ngày tưới một lần.",
+          "giaiDoan": ["nam2", "nam3"],
+          "thang": [1, 4],
+          "lap": 20,
+          "cach": [
+            "Tưới thẳng vào gốc, đỡ tốn nước hơn tưới phun.",
+            "Cây còn nhỏ thì tưới ít hơn, xem trang Tưới nước mùa khô trong cẩm nang.",
+            "Có mưa ướt đẫm gốc thì khỏi tưới, bấm Đã làm xong để tính lại ngày."
+          ],
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "tuoi_lap",
+          "ten": "Tưới nhắc lại",
+          "icon": "💧",
+          "loai": "tuoi",
+          "tom": "Cách lần trước khoảng 25–30 ngày.",
+          "giaiDoan": ["kinhdoanh"],
+          "thang": [1, 4],
+          "sau": "tuoi_dau",
+          "cho": 25,
+          "lap": 25,
+          "cach": [
+            "Giữa trưa thấy lá rũ xuống là tới lúc tưới.",
+            "Đất dốc, đất xám, vườn ít cây che bóng: tưới sớm hơn. Gốc có tủ rơm, lá: thưa hơn.",
+            "Có mưa ướt đẫm gốc thì khỏi tưới, bấm Đã làm xong để tính lại ngày."
+          ],
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "bon_kho",
+          "ten": "Bón phân đợt 1 (mùa khô)",
+          "icon": "🌱",
+          "loai": "bonphan",
+          "tom": "Bón cùng lúc tưới nước.",
+          "giaiDoan": ["nam2", "nam3", "kinhdoanh"],
+          "thang": [1, 3],
+          "sau": "tuoi_dau",
+          "cho": 25,
+          "cach": [
+            "Cây đang cho trái: bón cùng lần tưới thứ hai. Cây chưa cho trái: bón cùng một lần tưới.",
+            "Đợt này chỉ bón đạm SA.",
+            "Rải quanh mép tán lá, đừng dồn sát gốc."
+          ],
+          "luuY": "Bón bao nhiêu tuỳ đất, tuổi cây và năng suất. Bác hỏi cán bộ khuyến nông cho vườn mình.",
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "bon_dau_mua",
+          "ten": "Bón phân đợt 2 (đầu mùa mưa)",
+          "icon": "🌱",
+          "loai": "bonphan",
+          "tom": "Đất đủ ẩm mới bón. Bón hết lân ở đợt này.",
+          "giaiDoan": ["kinhdoanh"],
+          "thang": [5, 6],
+          "cach": [
+            "Chờ mưa vài trận cho đất đủ ẩm.",
+            "Bón hết phân lân của cả năm, cùng khoảng 3 phần 10 đạm và kali.",
+            "Phân lân bón riêng, đừng trộn chung. Rải đều cách gốc 30–40 cm.",
+            "Rạch rãnh quanh mép tán, rải phân, xới đều rồi lấp đất. Vườn đã khép tán thì rạch dọc theo hàng."
+          ],
+          "luuY": "Bón bao nhiêu tuỳ đất, tuổi cây và năng suất. Bác hỏi cán bộ khuyến nông cho vườn mình.",
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "bon_dau_mua_to",
+          "ten": "Bón phân đợt 2 (đầu mùa mưa)",
+          "icon": "🌱",
+          "loai": "bonphan",
+          "tom": "Đất đủ ẩm mới bón. Bón hết lân ở đợt này.",
+          "giaiDoan": ["nam2", "nam3"],
+          "thang": [4, 5],
+          "cach": [
+            "Chờ mưa vài trận cho đất đủ ẩm.",
+            "Bón hết phân lân của cả năm, cùng khoảng 3 phần 10 đạm và kali.",
+            "Phân lân bón riêng, đừng trộn chung. Rải đều cách gốc 30–40 cm.",
+            "Rạch rãnh quanh mép tán, rải phân, xới đều rồi lấp đất. Vườn đã khép tán thì rạch dọc theo hàng."
+          ],
+          "luuY": "Bón bao nhiêu tuỳ đất, tuổi cây và năng suất. Bác hỏi cán bộ khuyến nông cho vườn mình.",
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "bon_giua_mua",
+          "ten": "Bón phân đợt 3 (giữa mùa mưa)",
+          "icon": "🌱",
+          "loai": "bonphan",
+          "tom": "Đạm và kali, khoảng 3 phần 10 lượng cả năm.",
+          "giaiDoan": ["nam2", "nam3", "kinhdoanh"],
+          "thang": [7, 8],
+          "cach": [
+            "Bón khoảng 3 phần 10 lượng đạm và kali của cả năm.",
+            "Rạch rãnh quanh mép tán, rải phân, xới đều rồi lấp đất. Vườn đã khép tán thì rạch dọc theo hàng."
+          ],
+          "luuY": "Bón bao nhiêu tuỳ đất, tuổi cây và năng suất. Bác hỏi cán bộ khuyến nông cho vườn mình.",
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "bon_cuoi_mua",
+          "ten": "Bón phân đợt 4 (cuối mùa mưa)",
+          "icon": "🌱",
+          "loai": "bonphan",
+          "tom": "Đợt cuối trong năm, bón khi đất còn ẩm.",
+          "giaiDoan": ["nam2", "nam3", "kinhdoanh"],
+          "thang": [9, 10],
+          "cach": [
+            "Bón nốt phần đạm và kali còn lại của năm.",
+            "Rạch rãnh quanh mép tán, rải phân, xới đều rồi lấp đất. Vườn đã khép tán thì rạch dọc theo hàng.",
+            "Bón khi đất còn ẩm, đừng để sang mùa khô."
+          ],
+          "luuY": "Bón bao nhiêu tuỳ đất, tuổi cây và năng suất. Bác hỏi cán bộ khuyến nông cho vườn mình.",
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "tia_giua_mua",
+          "ten": "Tỉa cành giữa mùa mưa",
+          "icon": "✂️",
+          "tom": "Tỉa cho tán thông thoáng.",
+          "giaiDoan": ["nam3", "kinhdoanh"],
+          "thang": [6, 7],
+          "cach": [
+            "Cắt cành nhỏ mọc sát thân, mọc hướng vào trong.",
+            "Cắt cành chạm đất, cành sâu bệnh, cành yếu.",
+            "Tán thoáng thì đỡ nấm bệnh trong mùa mưa."
+          ],
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "tia_cuoi_mua",
+          "ten": "Tỉa cành cuối mùa mưa",
+          "icon": "✂️",
+          "tom": "Lần tỉa thứ hai trong năm của cây năm thứ ba.",
+          "giaiDoan": ["nam3"],
+          "thang": [10, 11],
+          "cach": ["Cắt cành yếu, cành sâu bệnh, cành chạm đất.", "Cắt cành mọc hướng vào trong thân."],
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "bon_moi_1",
+          "ten": "Bón phân lần 1 cho cây mới trồng",
+          "icon": "🌱",
+          "loai": "bonphan",
+          "tom": "Sau khi trồng 20–25 ngày.",
+          "giaiDoan": ["nam1"],
+          "thang": [6, 9],
+          "cach": [
+            "Phân lân đã bón lót hết lúc trồng, giờ không bón thêm.",
+            "Bón một nửa phần đạm và kali của năm nay.",
+            "Rải thành vòng tròn cách gốc 20–25 cm, rồi lấp đất lại."
+          ],
+          "luuY": "Bác hỏi cán bộ khuyến nông lượng bón cho cây mới trồng.",
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "bon_moi_2",
+          "ten": "Bón phân lần 2 cho cây mới trồng",
+          "icon": "🌱",
+          "loai": "bonphan",
+          "tom": "Sau lần 1 khoảng 30–40 ngày.",
+          "giaiDoan": ["nam1"],
+          "thang": [6, 10],
+          "sau": "bon_moi_1",
+          "cho": 35,
+          "cach": [
+            "Bón nốt nửa phần đạm và kali còn lại.",
+            "Rải thành vòng tròn cách gốc 20–25 cm, rồi lấp đất lại."
+          ],
+          "luuY": "Bác hỏi cán bộ khuyến nông lượng bón cho cây mới trồng.",
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "tao_bon",
+          "ten": "Tạo bồn quanh gốc",
+          "icon": "🕳️",
+          "tom": "Sau khi trồng 1–2 tháng, cây đã bén rễ.",
+          "giaiDoan": ["nam1"],
+          "thang": [7, 10],
+          "cach": [
+            "Đào bồn quanh gốc rộng 80–100 cm, sâu 15–20 cm.",
+            "Mấy năm sau, đầu hoặc giữa mùa mưa thì mở bồn rộng ra theo tán."
+          ],
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "trong_dam",
+          "ten": "Trồng dặm cây chết",
+          "icon": "🌿",
+          "tom": "Thay cây chết ngay đầu mùa mưa.",
+          "giaiDoan": ["nam1", "nam2"],
+          "thang": [5, 7],
+          "cach": [
+            "Đi hết vườn, đánh dấu cây chết và cây còi.",
+            "Trồng dặm sớm trong mùa mưa cho cây kịp bén rễ."
+          ],
+          "nguon": ["nsc2018"],
+          "luuY": "Phải trồng dặm xong trước khi hết mùa mưa khoảng 2 tháng."
+        },
+        {
+          "id": "trong_xen",
+          "ten": "Trồng xen đậu, lạc giữa hàng",
+          "icon": "🥜",
+          "tom": "Che đất, thêm phân xanh, thêm thu nhập.",
+          "giaiDoan": ["nam1", "nam2", "nam3"],
+          "thang": [5, 6],
+          "cach": [
+            "Gieo giữa hai hàng, cách hàng cà phê ít nhất 0,8 m.",
+            "Đất dốc thì trồng lạc dại để giữ đất.",
+            "Thu xong thì để thân lá lại che đất."
+          ],
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "lam_co",
+          "ten": "Làm cỏ",
+          "icon": "🌾",
+          "tom": "Sạch theo hàng, không cần sạch cả vườn.",
+          "thang": [4, 10],
+          "lap": 35,
+          "cach": [
+            "Cây chưa cho trái: làm sạch dọc theo hàng, rộng hơn tán mỗi bên nửa mét.",
+            "Cây đang cho trái: giữ sạch cỏ trong bồn.",
+            "Đất dốc thì chỉ làm theo hàng, đừng làm sạch hết cả vườn."
+          ],
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "danh_choi",
+          "ten": "Đánh bỏ chồi vượt",
+          "icon": "✂️",
+          "tom": "Mùa mưa mỗi tháng một lần.",
+          "thang": [5, 10],
+          "lap": 30,
+          "cach": [
+            "Bẻ bỏ chồi vượt mọc từ thân khi còn non.",
+            "Chỗ nào tán bị khuyết thì giữ lại một chồi để tạo tán bù."
+          ],
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "danh_choi_kho",
+          "ten": "Đánh bỏ chồi vượt mùa khô",
+          "icon": "✂️",
+          "tom": "Mùa khô hai tháng một lần.",
+          "thang": [1, 4],
+          "lap": 60,
+          "cach": [
+            "Bẻ bỏ chồi vượt mọc từ thân khi còn non.",
+            "Chỗ nào tán bị khuyết thì giữ lại một chồi để tạo tán bù."
+          ],
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "xem_vang_la",
+          "ten": "Đi xem cây vàng lá",
+          "icon": "👀",
+          "tom": "Bệnh nặng nhất cuối mùa khô, đầu mùa mưa.",
+          "thang": [4, 6],
+          "lap": 14,
+          "cach": [
+            "Đi dọc vườn, để ý cây vàng lá, chùn đọt, chững lại không lớn.",
+            "Moi thử gốc cây lạ: rễ thối đen, có u, hay có rệp trắng không.",
+            "Thấy cây lạ thì mở mục Thấy dấu hiệu lạ mà so hình."
+          ],
+          "dauHieu": ["la_vang"],
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "xem_nam_hong",
+          "ten": "Đi xem cành có phấn hồng",
+          "icon": "👀",
+          "tom": "Mưa nhiều dễ bị nấm hồng.",
+          "thang": [6, 10],
+          "lap": 14,
+          "cach": [
+            "Nhìn mặt dưới của cành, ở tầng giữa và tầng trên của cây.",
+            "Lúc đầu là chấm trắng như bụi phấn, sau thành lớp phấn hồng.",
+            "Thấy thì cắt bỏ ngay, đem ra khỏi vườn mà đốt."
+          ],
+          "dauHieu": ["canh_hong", "canh_kho"],
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "xem_mot",
+          "ten": "Đi xem mọt đục cành",
+          "icon": "👀",
+          "tom": "Nặng nhất vào tháng 12 và tháng 1.",
+          "thang": [9, 1],
+          "lap": 14,
+          "cach": [
+            "Tìm cành tơ héo, có lỗ nhỏ ở mặt dưới cành. Cây chưa cho trái hay bị nhất.",
+            "Cắt cành sâu vào phía trong, cách lỗ đục ít nhất 8 cm.",
+            "Đem cành ra khỏi vườn tiêu huỷ."
+          ],
+          "dauHieu": ["canh_lo"],
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "xem_rep",
+          "ten": "Đi xem rệp sáp trên chùm trái",
+          "icon": "👀",
+          "tom": "Mùa khô, lúc trái còn non, rệp phá nặng nhất.",
+          "giaiDoan": ["kinhdoanh"],
+          "thang": [2, 4],
+          "lap": 14,
+          "cach": [
+            "Nhìn kẽ các chùm nụ, chùm trái non: có bột trắng, có kiến bò không.",
+            "Mới có ít thì phun nước cho rệp trôi, cắt bỏ cành bị nặng."
+          ],
+          "dauHieu": ["trai_rep"],
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "tu_goc",
+          "ten": "Tủ gốc giữ ẩm",
+          "icon": "🍂",
+          "tom": "Che gốc bằng rơm, lá khô trước mùa khô.",
+          "giaiDoan": ["nam1", "nam2", "nam3"],
+          "thang": [10, 12],
+          "cach": ["Dùng rơm rạ, cây phân xanh, lá khô phủ quanh gốc.", "Chừa cách gốc 10–15 cm."],
+          "nguon": ["nsc2018"]
+        }
+      ],
+      "trang": [
+        {
+          "id": "phan",
+          "ten": "Bón phân trong năm",
+          "icon": "🌱",
+          "muc": [
+            {
+              "tieuDe": "Bốn đợt mỗi năm",
+              "y": [
+                "Đợt 1, mùa khô (tháng 1–2): bón cùng lúc tưới nước, chỉ đạm SA.",
+                "Đợt 2, đầu mùa mưa (tháng 5–6, cây chưa cho trái thì tháng 4–5): hết phần lân, cùng 3 phần 10 đạm và kali.",
+                "Đợt 3, giữa mùa mưa (tháng 7–8): 3 phần 10 đạm và kali.",
+                "Đợt 4, cuối mùa mưa (tháng 9–10): phần đạm và kali còn lại."
+              ]
+            },
+            {
+              "tieuDe": "Khi bón",
+              "y": [
+                "Đất phải đủ ẩm. Trời sắp mưa to thì khoan bón, dễ trôi phân.",
+                "Rạch rãnh quanh mép tán, rải phân, xới đều rồi lấp đất.",
+                "Phân lân bón riêng, cách gốc 30–40 cm."
+              ]
+            },
+            {
+              "tieuDe": "Phân chuồng, phân xanh",
+              "y": [
+                "Vài năm bón một lần, vào đầu hoặc giữa mùa mưa.",
+                "Đào rãnh dọc theo bồn, rộng 30 cm, sâu 15–20 cm, bón rồi lấp đất. Lần sau đào phía khác."
+              ]
+            },
+            {
+              "tieuDe": "Bón bao nhiêu?",
+              "y": [
+                "Tuỳ đất, tuổi cây và năng suất, không có một con số chung cho mọi vườn.",
+                "Bác hỏi cán bộ khuyến nông cho vườn mình. Bón quá nhiều đạm thì đất chua, thối đầu rễ."
+              ]
+            }
+          ],
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "tuoi",
+          "ten": "Tưới nước mùa khô",
+          "icon": "💧",
+          "muc": [
+            {
+              "tieuDe": "Đợt đầu, cây đang cho trái",
+              "y": [
+                "Chờ nụ hoa ở đốt ngoài cùng có màu trắng ngà, dài 1–1,5 cm, ban ngày lá hơi rũ.",
+                "Tưới sớm thì hoa nở lai rai, trái chín không đều.",
+                "Cây đã héo rũ thì phải tưới ngay, đừng chờ nụ."
+              ]
+            },
+            {
+              "tieuDe": "Các đợt sau",
+              "y": [
+                "Cây đang cho trái: cách nhau 25–30 ngày, mỗi năm chừng 3 lần.",
+                "Cây chưa cho trái: cách nhau 20–25 ngày.",
+                "Giữa trưa thấy lá rũ xuống là tới lúc tưới."
+              ]
+            },
+            {
+              "tieuDe": "Mỗi gốc bao nhiêu nước (tưới gốc)",
+              "y": [
+                "Năm trồng mới: 100–150 lít mỗi lần.",
+                "Năm thứ hai: 200–250 lít.",
+                "Năm thứ ba: 350–400 lít.",
+                "Đang cho trái: nhiều nhất 400 lít.",
+                "Cách đo: bơm vào thùng phi 200 lít xem mấy phút đầy. Tưới 400 lít thì để gấp đôi số phút đó."
+              ]
+            }
+          ],
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "tia",
+          "ten": "Tỉa cành, tạo tán",
+          "icon": "✂️",
+          "muc": [
+            {
+              "tieuDe": "Vườn đang cho trái: hai lần mỗi năm",
+              "y": [
+                "Lần 1, ngay sau thu hoạch: bỏ cành khô, cành gãy, cành yếu, cành chạm đất, cành đâm vào thân.",
+                "Lần 2, giữa mùa mưa (tháng 6–7): bỏ cành nhỏ mọc sát thân, cành hướng vào trong, cành sâu bệnh."
+              ]
+            },
+            {
+              "tieuDe": "Chồi vượt",
+              "y": [
+                "Mùa mưa mỗi tháng đánh một lần, mùa khô hai tháng một lần.",
+                "Chồi vượt ăn hết sức cây mà không cho trái. Chỉ giữ lại khi cần bù chỗ tán bị khuyết."
+              ]
+            },
+            {
+              "tieuDe": "Bấm ngọn lần đầu",
+              "y": ["Cây trồng từ hạt: khi thân cao 1,2–1,3 m.", "Cây ghép: khi thân cao 1–1,1 m."]
+            }
+          ],
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "hai",
+          "ten": "Hái, phơi, cất",
+          "icon": "🧺",
+          "muc": [
+            {
+              "tieuDe": "Hái",
+              "y": [
+                "Đợt 1 khi vườn chín khoảng một phần tư, đợt 2 khi chín quá nửa, đợt 3 sau đó chừng 20 ngày.",
+                "Trong bao nên có ít nhất 8 phần 10 là trái chín.",
+                "Đầu vụ, trái xanh cho hạt khô nhẹ hơn trái chín khoảng một phần năm."
+              ]
+            },
+            {
+              "tieuDe": "Phơi",
+              "y": [
+                "Hái về phơi ngay, đừng để trái tươi quá 2 ngày.",
+                "Hai ba ngày đầu: trải dày 7–10 cm, đảo ít nhất 3 lần mỗi ngày.",
+                "Từ ngày thứ tư: trải mỏng hơn, đảo ít nhất 4 lần mỗi ngày.",
+                "Chiều cào lại thành luống. Sân đất thì phải lót bạt."
+              ]
+            },
+            {
+              "tieuDe": "Cất",
+              "y": [
+                "Cắn thử nhân: cứng, không còn dấu răng là khô.",
+                "Đo máy thì độ ẩm phải dưới 13%, còn ẩm là mọt và mốc.",
+                "Bao sạch, không dùng lại bao phân, bao thuốc. Kho khô ráo, nền cao."
+              ]
+            }
+          ],
+          "nguon": ["nsc2018"]
+        }
+      ],
+      "dauHieu": [
+        {
+          "id": "la_gi_sat",
+          "ten": "Lá có đốm vàng, mặt dưới có bột màu cam",
+          "nhom": "Trên lá",
+          "hinh": "la_bot_cam",
+          "mucDo": "thuong",
+          "lamNgay": [
+            "Lật mặt dưới lá, quẹt tay thấy dính bột cam là đúng.",
+            "Gom lá bệnh rụng dưới đất đem ra khỏi vườn tiêu huỷ.",
+            "Cây nào khoảng một phần mười số lá bị thì hỏi cán bộ khuyến nông chuyện phun thuốc."
+          ],
+          "khaNang": [
+            {
+              "ten": "Bệnh rỉ sắt",
+              "nhinKy": "Mới bị là chấm nhỏ vàng lợt như giọt dầu ở mặt dưới lá. Sau có bột vàng cam, rồi thành vết nâu như cháy, lá rụng.",
+              "lam": [
+                "Bắt đầu khoảng tháng 6, nặng nhất tháng 12 và tháng 1.",
+                "Cây nào năm nào cũng bị nặng thì tính chuyện ghép hoặc trồng lại bằng giống kháng bệnh."
+              ]
+            }
+          ],
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "la_vang",
+          "ten": "Lá vàng, cây chững lại",
+          "nhom": "Trên lá",
+          "hinh": "la_vang",
+          "mucDo": "som",
+          "lamNgay": [
+            "Moi nhẹ đất ở mép tán, xem mấy rễ tơ.",
+            "Rễ thối đen hoặc có u sần: gọi cán bộ khuyến nông, đừng tự tưới thuốc.",
+            "Hạn chế xới xáo gốc cây bệnh, đứt rễ là bệnh lan.",
+            "Đừng để nước tưới chảy tràn từ chỗ bệnh sang chỗ lành."
+          ],
+          "khaNang": [
+            {
+              "ten": "Vàng lá, thối rễ (tuyến trùng và nấm)",
+              "nhinKy": "Rễ tơ có vết nâu đen, thối đầu, hoặc có u sần. Cây chùn đọt, ít cành lá, gió to dễ nghiêng.",
+              "lam": [
+                "Nặng nhất cuối mùa khô, đầu mùa mưa.",
+                "Cây nặng quá thì đào bỏ, đem tiêu huỷ, phơi hố qua mùa khô. Hỏi khuyến nông trước khi trồng lại."
+              ]
+            },
+            {
+              "ten": "Rệp sáp hại rễ",
+              "nhinKy": "Lá vàng úa rụng từ từ. Moi cổ rễ thấy rệp trắng như bột, có nhiều kiến.",
+              "lam": ["Hỏi khuyến nông cách trị. Rễ đã bị bọc kín thành lớp cứng thì phải đào bỏ cây."]
+            },
+            {
+              "ten": "Thiếu đạm",
+              "nhinKy": "Lá phía dưới, gần thân vàng trước rồi mới tới lá khác. Lá và chồi nhỏ hơn bình thường.",
+              "lam": ["Xem lại đợt phân gần nhất, bón khi đất đủ ẩm."]
+            }
+          ],
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "la_nho",
+          "ten": "Lá non nhỏ, hẹp, đốt cành ngắn lại",
+          "nhom": "Trên lá",
+          "hinh": "la_nho",
+          "mucDo": "thuong",
+          "lamNgay": [
+            "So với lá non của cây khoẻ bên cạnh.",
+            "Hỏi khuyến nông loại phân bón lá có kẽm.",
+            "Phun buổi sáng hoặc chiều mát, phun kỹ mặt dưới lá, tránh nắng to và mưa dầm."
+          ],
+          "khaNang": [
+            {
+              "ten": "Thiếu kẽm",
+              "nhinKy": "Lá non ở ngọn nhỏ lại, nhọn như mũi mác, nặng thì xoăn. Đốt cành ngắn, hay gọi là bệnh rụt cổ.",
+              "lam": [
+                "Phân bón lá thường phun trong tháng 5 tới tháng 8, ít nhất 2 lần, cách nhau 25–30 ngày."
+              ]
+            }
+          ],
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "canh_hong",
+          "ten": "Cành có lớp phấn màu hồng",
+          "nhom": "Trên cành",
+          "hinh": "canh_hong",
+          "mucDo": "thuong",
+          "lamNgay": [
+            "Cắt bỏ ngay cành bị bệnh, cắt lui xuống dưới chỗ phấn hồng.",
+            "Đem cành ra khỏi vườn mà đốt.",
+            "Tỉa bớt cành cho tán thoáng, mau khô sau mưa."
+          ],
+          "khaNang": [
+            {
+              "ten": "Bệnh nấm hồng",
+              "nhinKy": "Lúc đầu là chấm trắng như bụi phấn, sau thành lớp phấn hồng ở mặt dưới cành. Trái héo rụng, cành khô rất nhanh.",
+              "lam": [
+                "Bắt đầu khoảng tháng 6–7, nặng nhất tháng 9.",
+                "Hay gặp ở cây ngoài rìa vườn. Lây sang cây khác chậm, nên cắt sớm là giữ được vườn."
+              ]
+            }
+          ],
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "canh_lo",
+          "ten": "Cành non héo, có lỗ nhỏ xíu",
+          "nhom": "Trên cành",
+          "hinh": "canh_lo",
+          "mucDo": "thuong",
+          "lamNgay": [
+            "Cắt cành sâu vào phía trong, cách lỗ đục ít nhất 8 cm.",
+            "Gom cành đem ra khỏi vườn tiêu huỷ, vì mọt còn nằm bên trong."
+          ],
+          "khaNang": [
+            {
+              "ten": "Mọt đục cành",
+              "nhinKy": "Lỗ nhỏ ở mặt dưới cành tơ. Lá gần lỗ rụng trước, cành héo dần chỉ còn vài lá ở đầu, rồi khô.",
+              "lam": [
+                "Phá mạnh từ tháng 9, nặng nhất tháng 12 và tháng 1.",
+                "Vườn cây chưa cho trái hay bị nhất."
+              ]
+            }
+          ],
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "canh_kho",
+          "ten": "Cành khô, trái nâu đen rồi rụng",
+          "nhom": "Trên cành",
+          "hinh": "canh_kho",
+          "mucDo": "som",
+          "lamNgay": [
+            "Cắt bỏ cành khô, nhặt cả lá và trái rụng, đem ra khỏi vườn tiêu huỷ.",
+            "Tỉa cho tán thông thoáng, xem lại phân bón và nước tưới.",
+            "Bị nhiều cây thì gọi cán bộ khuyến nông."
+          ],
+          "khaNang": [
+            {
+              "ten": "Khô cành, khô quả",
+              "nhinKy": "Trái có chấm vàng nhạt, rồi thành vết nâu hơi lõm, đen và rụng. Cành có vết đen lõm rồi khô. Lá có đốm cháy đen.",
+              "lam": ["Nặng nhất từ tháng 7 tới tháng 9, ở vườn rậm rạp."]
+            }
+          ],
+          "nguon": ["nsc2018"]
+        },
+        {
+          "id": "trai_rep",
+          "ten": "Chùm trái có rệp trắng, lá dính bồ hóng đen",
+          "nhom": "Trên trái",
+          "hinh": "trai_rep",
+          "mucDo": "thuong",
+          "lamNgay": [
+            "Mới có ít: phun nước cho rệp trôi, cắt bỏ cành bị nặng đem tiêu huỷ.",
+            "Để ý kiến: kiến tha rệp đi khắp cây.",
+            "Cây nào khoảng một phần mười số chùm có rệp thì hỏi khuyến nông chuyện phun thuốc."
+          ],
+          "khaNang": [
+            {
+              "ten": "Rệp sáp",
+              "nhinKy": "Rệp trắng như bột bám ở kẽ chùm trái. Có nấm đen như bồ hóng trên trái, cành và lá. Trái chậm lớn rồi rụng.",
+              "lam": [
+                "Nặng nhất trong mùa khô, lúc trái còn non.",
+                "Tỉa cành cho thoáng, làm sạch cỏ trong bồn. Đừng giết bọ rùa, chúng ăn rệp."
+              ]
+            }
+          ],
+          "nguon": ["nsc2018"]
+        }
+      ]
+    },
+    {
+      "id": "heo",
+      "ten": "Heo thịt",
+      "icon": "🐷",
+      "nhom": "con",
+      "phamVi": "Cho heo thịt nuôi ở nông hộ. Chưa có phần heo nái, heo con theo mẹ.",
+      "giaiDoan": [
+        {
+          "id": "nho",
+          "ten": "Heo nhỏ (dưới 30 ký)",
+          "moTa": "Yếu nhất, dễ lạnh, dễ tiêu chảy. Giữ chuồng khô và ấm."
+        },
+        {
+          "id": "choai",
+          "ten": "Heo choai (30–60 ký)",
+          "moTa": "Lớn nhanh, ăn khoẻ. Giữ chuồng thoáng và sạch."
+        },
+        {
+          "id": "lon",
+          "ten": "Heo lớn (trên 60 ký)",
+          "moTa": "Sắp bán. Dễ mệt vì nóng, chú ý ngừng thuốc trước khi bán."
+        }
+      ],
+      "viec": [
+        {
+          "id": "xem_heo",
+          "ten": "Nhìn heo ăn",
+          "icon": "👀",
+          "hangNgay": true,
+          "tom": "Con nào bỏ ăn, nằm riêng, ho, da đỏ là có chuyện.",
+          "nguon": ["phutho"]
+        },
+        {
+          "id": "don_phan",
+          "ten": "Dọn phân, rửa máng",
+          "icon": "🧹",
+          "hangNgay": true,
+          "tom": "Gom phân đem ủ, máng ăn và máng uống phải sạch.",
+          "nguon": ["vietgahp"]
+        },
+        {
+          "id": "cach_ly",
+          "ten": "Nuôi riêng heo mới mua",
+          "icon": "🚧",
+          "tom": "Để riêng ít nhất 3 tuần rồi mới nhập đàn.",
+          "ngay": [0, 20],
+          "cach": [
+            "Nhốt heo mới ở chuồng riêng, xa heo cũ.",
+            "Cho heo cũ ăn trước, heo mới ăn sau. Thay ủng, rửa tay khi qua lại.",
+            "Mỗi ngày xem ăn uống, phân, có sốt không."
+          ],
+          "luuY": "Heo nhìn khoẻ vẫn có thể đang mang bệnh.",
+          "dauHieu": ["da_do", "tieu_chay"],
+          "nguon": ["phutho", "quangbinh"]
+        },
+        {
+          "id": "hoi_tiem",
+          "ten": "Hỏi thú y lịch tiêm phòng",
+          "icon": "💉",
+          "tom": "Hỏi người bán đã tiêm gì, rồi nhờ thú y chốt ngày.",
+          "ngay": [0, 14],
+          "cach": [
+            "Hỏi người bán heo đã tiêm những mũi nào, ngày nào, ghi lại.",
+            "Gọi thú y xã, nhờ chốt ngày tiêm các mũi còn thiếu.",
+            "Hỏi đủ các bệnh: dịch tả heo châu Phi, dịch tả heo thường, tụ huyết trùng, tai xanh, lở mồm long móng."
+          ],
+          "luuY": "Ngày tiêm tuỳ loại vắc xin và heo mẹ đã tiêm chưa, nên app không ghi sẵn ngày.",
+          "nguon": ["langson", "quangbinh"]
+        },
+        {
+          "id": "tay_giun",
+          "ten": "Tẩy giun cho heo mới về",
+          "icon": "💊",
+          "tom": "Làm trong lúc nuôi riêng, hỏi thú y loại thuốc.",
+          "ngay": [7, 20],
+          "cach": [
+            "Chờ heo quen chuồng, ăn khoẻ rồi mới tẩy.",
+            "Hỏi thú y loại thuốc và liều theo cân nặng.",
+            "Dọn phân kỹ mấy ngày sau khi tẩy."
+          ],
+          "nguon": ["quangbinh"]
+        },
+        {
+          "id": "nhap_dan",
+          "ten": "Cho heo mới nhập đàn",
+          "icon": "🐖",
+          "tom": "Chỉ nhập khi cả lứa khoẻ, ăn đều.",
+          "ngay": [21, 35],
+          "cach": [
+            "Xem lại: không sốt, không bỏ ăn, không ho, phân bình thường.",
+            "Còn con nào yếu thì nuôi riêng thêm, chưa nhập."
+          ],
+          "nguon": ["phutho"]
+        },
+        {
+          "id": "khu_trung_trong",
+          "ten": "Khử trùng trong chuồng",
+          "icon": "🧴",
+          "tom": "Mỗi tuần một lần.",
+          "lap": 7,
+          "cach": [
+            "Dọn sạch phân, rửa nền, để ráo rồi mới phun.",
+            "Pha thuốc đúng như ghi trên nhãn.",
+            "Thay nước ở hố khử trùng trước cửa chuồng."
+          ],
+          "nguon": ["vietgahp"]
+        },
+        {
+          "id": "khu_trung_ngoai",
+          "ten": "Khử trùng quanh chuồng",
+          "icon": "🧴",
+          "tom": "Hai tuần một lần.",
+          "lap": 14,
+          "cach": [
+            "Phát cỏ, dọn rác, khơi cống rãnh quanh chuồng.",
+            "Phun lối đi và khu vực quanh chuồng, chọn ngày ráo."
+          ],
+          "nguon": ["vietgahp"]
+        },
+        {
+          "id": "ngung_thuoc",
+          "ten": "Ngừng thuốc trước khi bán",
+          "icon": "🗓️",
+          "tom": "Xem nhãn thuốc: phải ngừng đủ số ngày mới được bán.",
+          "giaiDoan": ["lon"],
+          "cach": [
+            "Xem lại những thuốc, cám trộn thuốc heo đã dùng.",
+            "Đếm đủ số ngày ngừng thuốc ghi trên nhãn rồi mới bán.",
+            "Không rõ thì hỏi thú y."
+          ],
+          "nguon": ["vietgahp"]
+        }
+      ],
+      "trang": [
+        {
+          "id": "an_uong",
+          "ten": "Cho ăn, cho uống",
+          "icon": "🪣",
+          "muc": [
+            {
+              "tieuDe": "Mỗi con ăn mỗi ngày (cám đã trộn)",
+              "y": [
+                "Heo 10–20 ký: nửa ký tới 1 ký, chia 3 bữa.",
+                "Heo 20–40 ký: 1 tới 1,6 ký, chia 3 bữa.",
+                "Heo 40–60 ký: 1,6 tới 2,4 ký, chia 2 bữa.",
+                "Heo 60–90 ký: 2,4 tới 2,7 ký, chia 2 bữa."
+              ]
+            },
+            {
+              "tieuDe": "Chọn và cất cám",
+              "y": [
+                "Heo càng nhỏ càng cần cám nhiều đạm. Mua cám đúng cỡ heo ghi trên bao.",
+                "Đổi cám thì trộn dần mấy ngày, đừng đổi ngay một lúc.",
+                "Cám tự trộn nên dùng hết trong 7 ngày, để nơi khô mát, kê cao khỏi nền. Cám mốc thì bỏ."
+              ]
+            },
+            {
+              "tieuDe": "Nước",
+              "y": ["Lúc nào cũng phải có nước sạch. Trời nóng heo uống nhiều hơn."]
+            },
+            {
+              "tieuDe": "Tuyệt đối tránh",
+              "y": [
+                "Không cho ăn thức ăn thừa, nước gạo chưa nấu chín. Đây là một đường lây dịch tả heo châu Phi."
+              ]
+            }
+          ],
+          "nguon": ["langson", "vietgahp", "asf"]
+        },
+        {
+          "id": "chuong",
+          "ten": "Giữ chuồng sạch bệnh",
+          "icon": "🏠",
+          "muc": [
+            {
+              "tieuDe": "Thường xuyên",
+              "y": [
+                "Mỗi ngày: dọn phân, rửa máng.",
+                "Mỗi tuần: khử trùng trong chuồng.",
+                "Hai tuần: khử trùng quanh chuồng."
+              ]
+            },
+            {
+              "tieuDe": "Người ra vào",
+              "y": [
+                "Hạn chế người lạ, thương lái vào chuồng.",
+                "Có ủng riêng để ở chuồng, rửa tay trước khi vào."
+              ]
+            },
+            {
+              "tieuDe": "Bán hết lứa",
+              "y": [
+                "Rửa sạch, khử trùng chuồng và dụng cụ.",
+                "Để trống chuồng ít nhất 7 ngày rồi mới thả lứa mới."
+              ]
+            }
+          ],
+          "nguon": ["vietgahp", "phutho"]
+        },
+        {
+          "id": "luat",
+          "ten": "Heo bệnh, heo chết: phải làm gì",
+          "icon": "⚖️",
+          "muc": [
+            {
+              "tieuDe": "Phải báo ngay",
+              "y": [
+                "Thấy heo chết hoặc có dấu hiệu bệnh lây, chủ nuôi phải báo ngay thú y xã, uỷ ban xã hoặc cơ quan thú y gần nhất.",
+                "Giấu dịch, báo chậm là vi phạm luật, có thể bị phạt."
+              ]
+            },
+            {
+              "tieuDe": "Không được làm",
+              "y": [
+                "Không bán chạy, không mổ thịt heo bệnh.",
+                "Không vứt xác heo ra mương, suối, bãi rác."
+              ]
+            }
+          ],
+          "nguon": ["luatthuy", "tt07"]
+        }
+      ],
+      "dauHieu": [
+        {
+          "id": "da_do",
+          "ten": "Bỏ ăn, sốt, da tai và bụng đỏ hoặc tím",
+          "nhom": "Nguy hiểm",
+          "hinh": "heo_do",
+          "mucDo": "khan",
+          "lamNgay": [
+            "Gọi thú y xã NGAY, đừng chờ xem thêm.",
+            "Không bán, không mổ, không cho ai, không vứt xác.",
+            "Nhốt riêng con bệnh. Không cho người lạ vào chuồng.",
+            "Rửa tay, thay ủng và quần áo khi ra khỏi chuồng."
+          ],
+          "khaNang": [
+            {
+              "ten": "Có thể là dịch tả heo châu Phi",
+              "nhinKy": "Sốt cao trên 40 độ, bỏ ăn, nằm chồng lên nhau, da tai, bụng, chân đỏ rồi tím. Heo lớn nhỏ đều bị, chết nhiều.",
+              "lam": [
+                "Nhìn bằng mắt không phân biệt chắc được với bệnh khác. Phải lấy mẫu xét nghiệm.",
+                "Hiện không có thuốc chữa."
+              ]
+            },
+            {
+              "ten": "Cũng có thể là bệnh khác",
+              "nhinKy": "Dịch tả heo thường, tai xanh, đóng dấu, tụ huyết trùng, phó thương hàn, liên cầu khuẩn đều có dấu hiệu gần giống.",
+              "lam": ["Liên cầu khuẩn lây sang người: đeo găng tay khi đụng vào heo bệnh."]
+            }
+          ],
+          "nguon": ["asf", "chandoan", "luatthuy"]
+        },
+        {
+          "id": "mun_nuoc",
+          "ten": "Mụn nước ở miệng, ở móng, đi khập khiễng",
+          "nhom": "Nguy hiểm",
+          "hinh": "heo_mun",
+          "mucDo": "khan",
+          "lamNgay": [
+            "Gọi thú y xã NGAY, bệnh này lây rất nhanh.",
+            "Không bán, không mổ, không lùa heo đi đâu.",
+            "Nhốt riêng con bệnh, tách xa trâu, bò, dê.",
+            "Khử trùng chuồng và lối đi."
+          ],
+          "khaNang": [
+            {
+              "ten": "Có thể là lở mồm long móng",
+              "nhinKy": "Sốt trên 40 độ, chảy nhiều nước dãi, chân đau. Mụn nước ở lợi, lưỡi, mũi, vành móng, kẽ móng, đầu vú. Vỡ ra thành vết loét.",
+              "lam": ["Trâu, bò, dê cũng lây bệnh này."]
+            }
+          ],
+          "nguon": ["lmlm", "luatthuy"]
+        },
+        {
+          "id": "chet_dot_ngot",
+          "ten": "Heo chết đột ngột",
+          "nhom": "Nguy hiểm",
+          "hinh": "heo_chet",
+          "mucDo": "khan",
+          "lamNgay": [
+            "Gọi thú y xã NGAY.",
+            "Không mổ ra xem, không ăn, không bán, không vứt xác.",
+            "Để riêng xác heo, che lại, chờ thú y hướng dẫn.",
+            "Đếm và theo dõi những con còn lại."
+          ],
+          "khaNang": [
+            {
+              "ten": "Có thể là bệnh dịch lây nhanh",
+              "nhinKy": "Dịch tả heo châu Phi thể nặng làm heo chết khi chưa kịp có dấu hiệu gì.",
+              "lam": ["Phải lấy mẫu xét nghiệm mới biết chắc."]
+            }
+          ],
+          "nguon": ["asf", "luatthuy"]
+        },
+        {
+          "id": "ho_tho",
+          "ten": "Ho, thở khó, thở hóp bụng",
+          "nhom": "Cần xem sớm",
+          "hinh": "heo_ho",
+          "mucDo": "som",
+          "lamNgay": [
+            "Gọi thú y trong hôm nay. Kèm sốt hoặc da đỏ thì gọi ngay.",
+            "Nhốt riêng con bệnh.",
+            "Che gió lùa, giữ chuồng khô, bớt bụi và mùi khai.",
+            "Không tự mua kháng sinh về tiêm."
+          ],
+          "khaNang": [
+            {
+              "ten": "Bệnh đường hô hấp",
+              "nhinKy": "Tụ huyết trùng, liên cầu khuẩn, tai xanh và nhiều bệnh khác đều làm heo ho, khó thở.",
+              "lam": ["Thú y nghe phổi, đo nhiệt độ mới chọn đúng thuốc."]
+            }
+          ],
+          "nguon": ["chandoan"]
+        },
+        {
+          "id": "tieu_chay",
+          "ten": "Tiêu chảy, phân lỏng",
+          "nhom": "Cần xem sớm",
+          "hinh": "heo_tieu_chay",
+          "mucDo": "som",
+          "lamNgay": [
+            "Phân có máu, heo sốt, hoặc nhiều con cùng bị: gọi thú y ngay.",
+            "Cho uống đủ nước sạch, giữ chuồng khô và ấm.",
+            "Nhốt riêng con bệnh, dọn phân ngay.",
+            "Xem lại cám: có mốc không, có đổi cám đột ngột không."
+          ],
+          "khaNang": [
+            {
+              "ten": "Do cám, nước hoặc chuồng ẩm lạnh",
+              "nhinKy": "Heo vẫn chịu ăn, không sốt, chỉ một hai con bị.",
+              "lam": ["Bỏ cám mốc, rửa máng, giữ ấm. Qua một ngày không đỡ thì gọi thú y."]
+            },
+            {
+              "ten": "Do bệnh truyền nhiễm",
+              "nhinKy": "Heo sốt, bỏ ăn, nhiều con bị, phân có máu.",
+              "lam": ["Gọi thú y ngay, làm như có dịch."]
+            }
+          ],
+          "nguon": ["chandoan", "asf"]
+        },
+        {
+          "id": "kem_an",
+          "ten": "Kém ăn, nằm nhiều, chưa rõ bệnh gì",
+          "nhom": "Cần xem sớm",
+          "hinh": "heo_nam",
+          "mucDo": "som",
+          "lamNgay": [
+            "Đo nhiệt độ. Trên 40 độ là sốt: gọi thú y ngay.",
+            "Nhốt riêng, xem kỹ tai, bụng, miệng, móng, phân.",
+            "Trời nóng thì làm mát chuồng, cho uống nước mát.",
+            "Qua một ngày vẫn kém ăn, hoặc thêm con bị: gọi thú y."
+          ],
+          "khaNang": [
+            {
+              "ten": "Có thể mới chớm bệnh",
+              "nhinKy": "Nhiều bệnh nặng lúc đầu chỉ thấy heo kém ăn.",
+              "lam": ["Xem lại sau vài giờ, đừng để qua mấy ngày."]
+            },
+            {
+              "ten": "Có thể do nóng",
+              "nhinKy": "Heo thở nhanh, nằm chỗ ướt, trời đang nóng gắt.",
+              "lam": ["Che mát, tăng gió, phun nước nền chuồng."]
+            }
+          ],
+          "nguon": ["asf"]
+        }
+      ]
+    }
+  ]
+}
